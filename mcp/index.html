@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1885,13 +1887,13 @@ tr:last-child td{border-block-end:none}
 <section class="section" id="setup">
 <div class="section-head"><div><h2>Connect in three steps</h2><p class="muted">Replace <code>jp_live_replace_me</code> with a key from <a href="/jobpulse/pricing/">/pricing</a>.</p></div></div>
 <div class="steps-3">
-<article class="step-card"><span class="step-num">1</span><h3>Get an API key</h3><p>Pick a direct 30-day credit pass or marketplace plan on <a href="/jobpulse/pricing/">/pricing</a>.</p></article>
+<article class="step-card"><span class="step-num">1</span><h3>Get an API key</h3><p>Request an evaluation key or view pass tiers on <a href="/jobpulse/pricing/">/pricing</a>.</p></article>
 <article class="step-card"><span class="step-num">2</span><h3>Paste into your client</h3><p>Choose your client tab below and copy the configuration block.</p></article>
 <article class="step-card"><span class="step-num">3</span><h3>Ask for live roles</h3><p>Agents can call <code>count_jobs</code> for free before fetching listings with <code>search_jobs</code>.</p></article>
 </div>
-<div class="tabs" data-tabs="mcp-cfg"><div class="tab-bar" role="tablist" aria-label="MCP client configuration"><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-0" aria-controls="mcp-cfg-panel-0" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-1" aria-controls="mcp-cfg-panel-1" aria-selected="false" tabindex="-1">Cursor</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-2" aria-controls="mcp-cfg-panel-2" aria-selected="false" tabindex="-1">VS Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-3" aria-controls="mcp-cfg-panel-3" aria-selected="false" tabindex="-1">Claude Desktop</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-4" aria-controls="mcp-cfg-panel-4" aria-selected="false" tabindex="-1">OpenAI Agents</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-5" aria-controls="mcp-cfg-panel-5" aria-selected="false" tabindex="-1">cURL</button></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-0" aria-labelledby="mcp-cfg-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code CLI</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-0">claude mcp add --scope user --transport http jobs-api \
+<div class="tabs" data-tabs="mcp-cfg"><div class="tab-bar" role="tablist" aria-label="MCP client configuration"><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-0" aria-controls="mcp-cfg-panel-0" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-1" aria-controls="mcp-cfg-panel-1" aria-selected="false" tabindex="-1">Cursor</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-2" aria-controls="mcp-cfg-panel-2" aria-selected="false" tabindex="-1">VS Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-3" aria-controls="mcp-cfg-panel-3" aria-selected="false" tabindex="-1">Claude Desktop</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-4" aria-controls="mcp-cfg-panel-4" aria-selected="false" tabindex="-1">OpenAI Agents</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-5" aria-controls="mcp-cfg-panel-5" aria-selected="false" tabindex="-1">cURL</button></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-0" aria-labelledby="mcp-cfg-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code CLI</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Claude Code CLI"><code id="mcp-cfg-code-0">claude mcp add --scope user --transport http jobs-api \
   https://jobpulseapi.duckdns.org/v1/mcp \
-  --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-1" aria-labelledby="mcp-cfg-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Cursor (.cursor/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-1">{
+  --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-1" aria-labelledby="mcp-cfg-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Cursor (.cursor/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Cursor (.cursor/mcp.json)"><code id="mcp-cfg-code-1">{
   &quot;mcpServers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;url&quot;: &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;,
@@ -1900,7 +1902,7 @@ tr:last-child td{border-block-end:none}
       }
     }
   }
-}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-2" aria-labelledby="mcp-cfg-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">VS Code Copilot (.vscode/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-2">{
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-2" aria-labelledby="mcp-cfg-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">VS Code Copilot (.vscode/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="VS Code Copilot (.vscode/mcp.json)"><code id="mcp-cfg-code-2">{
   &quot;servers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;type&quot;: &quot;http&quot;,
@@ -1918,7 +1920,7 @@ tr:last-child td{border-block-end:none}
       &quot;password&quot;: true
     }
   ]
-}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-3" aria-labelledby="mcp-cfg-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Desktop (mcp-remote)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-3">{
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-3" aria-labelledby="mcp-cfg-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Desktop (mcp-remote)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Claude Desktop (mcp-remote)"><code id="mcp-cfg-code-3">{
   &quot;mcpServers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
@@ -1936,7 +1938,7 @@ tr:last-child td{border-block-end:none}
       }
     }
   }
-}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-4" aria-labelledby="mcp-cfg-tab-4" hidden><div class="code-box"><div class="code-bar"><p class="code-label">OpenAI Agents SDK (Python)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-4"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-4">import os
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-4" aria-labelledby="mcp-cfg-tab-4" hidden><div class="code-box"><div class="code-bar"><p class="code-label">OpenAI Agents SDK (Python)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-4"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="OpenAI Agents SDK (Python)"><code id="mcp-cfg-code-4">import os
 from agents import Agent, Runner
 from agents.mcp import MCPServerStreamableHttp
 
@@ -1953,7 +1955,7 @@ async with MCPServerStreamableHttp(
         mcp_servers=[jobs_mcp],
     )
     result = await Runner.run(agent, &quot;Find remote staff backend roles in Europe.&quot;)
-    print(result.final_output)</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot; \
+    print(result.final_output)</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Raw JSON-RPC smoke test"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot; \
   -H &quot;Authorization: Bearer $JOBPULSE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Accept: application/json, text/event-stream&quot; \

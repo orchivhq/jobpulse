@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1889,7 +1891,7 @@ tr:last-child td{border-block-end:none}
 <section class="section section-divider" id="search-reference">
 <div class="section-head"><div><h2>Search query parameters</h2><p class="muted">Pass any combination on <code>GET /v1/jobs/search</code> or <code>GET /v1/jobs/count</code>.</p></div></div>
 <div class="param-list"><div class="param-row"><span class="param-name">q</span><p class="param-desc">Keyword matched against title, company, skills, and location.</p></div><div class="param-row"><span class="param-name">title</span><p class="param-desc">Match keywords specifically inside the job title.</p></div><div class="param-row"><span class="param-name">exclude_title</span><p class="param-desc">Exclude jobs whose title contains any listed term (comma-separated or repeated).</p></div><div class="param-row"><span class="param-name">country</span><p class="param-desc">ISO-2 country code or comma-separated list (e.g. US or US,CA,GB).</p></div><div class="param-row"><span class="param-name">exclude_country</span><p class="param-desc">Exclude one or more ISO-2 country codes.</p></div><div class="param-row"><span class="param-name">city</span><p class="param-desc">City name or comma-separated list (e.g. Austin,Seattle).</p></div><div class="param-row"><span class="param-name">lat / lon / radius_km</span><p class="param-desc">Geo radius search around a coordinate in kilometers.</p></div><div class="param-row"><span class="param-name">workplace_type / workplace_types</span><p class="param-desc">Single or comma-separated remote, hybrid, or onsite.</p></div><div class="param-row"><span class="param-name">remote_region</span><p class="param-desc">Remote eligibility region filter.</p></div><div class="param-row"><span class="param-name">employment_type</span><p class="param-desc">Single or comma-separated FULLTIME, PARTTIME, CONTRACTOR, INTERN, or TEMP.</p></div><div class="param-row"><span class="param-name">salary_min_usd / salary_max_usd</span><p class="param-desc">Annual USD compensation range filter.</p></div><div class="param-row"><span class="param-name">has_salary</span><p class="param-desc">true returns only roles with disclosed annual USD compensation.</p></div><div class="param-row"><span class="param-name">skills / exclude_skills</span><p class="param-desc">Include or exclude comma-separated or repeated skill names.</p></div><div class="param-row"><span class="param-name">skills_mode=all|any</span><p class="param-desc">Match every listed skill or at least one (default all).</p></div><div class="param-row"><span class="param-name">seniority / seniorities</span><p class="param-desc">Single or comma-separated bands such as junior, mid, senior, staff, or lead.</p></div><div class="param-row"><span class="param-name">company_domain / exclude_company_domain</span><p class="param-desc">Include or exclude one or more employer domains.</p></div><div class="param-row"><span class="param-name">company_name / exclude_company_name</span><p class="param-desc">Include or exclude roles by employer name.</p></div><div class="param-row"><span class="param-name">company_min_open_roles / company_max_open_roles</span><p class="param-desc">Filter by active open-role count at the employer.</p></div><div class="param-row"><span class="param-name">is_direct_employer</span><p class="param-desc">true returns only roles posted directly by the hiring employer.</p></div><div class="param-row"><span class="param-name">max_ghost_risk</span><p class="param-desc">Upper bound on the 0-100 ghost-job risk score.</p></div><div class="param-row"><span class="param-name">date_posted</span><p class="param-desc">Relative freshness window: 24h, 3d, 7d, 14d, or 30d.</p></div><div class="param-row"><span class="param-name">posted_after / posted_before</span><p class="param-desc">ISO-8601 lower and upper timestamp bounds on publish date.</p></div><div class="param-row"><span class="param-name">exclude_expired</span><p class="param-desc">Defaults to true so closed roles stay out of results.</p></div><div class="param-row"><span class="param-name">sort=relevance|newest|salary_desc|ghost_risk_asc</span><p class="param-desc">Result ordering.</p></div><div class="param-row"><span class="param-name">fields</span><p class="param-desc">Comma-separated top-level job fields to return per record.</p></div><div class="param-row"><span class="param-name">page / limit / cursor</span><p class="param-desc">Page 1-500, limit 1-100 (default 20), or opaque next_cursor.</p></div><div class="param-row"><span class="param-name">format=standard|jsearch</span><p class="param-desc">Response shape; jsearch selects the legacy compat projection.</p></div></div>
-<details class="disclosure" style="margin-top:16px"><summary><span>Sample search response JSON</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><p class="note" style="margin-top:0">Example values are shortened for readability. Real responses also include pagination fields and full job metadata.</p><div class="code-box"><div class="code-bar"><p class="code-label">GET /v1/jobs/search 200 response</p><button type="button" class="copy-btn" data-copy-target="search-sample-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="search-sample-json">{
+<details class="disclosure" style="margin-top:16px"><summary><span>Sample search response JSON</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><p class="note" style="margin-top:0">Example values are shortened for readability. Real responses also include pagination fields and full job metadata.</p><div class="code-box"><div class="code-bar"><p class="code-label">GET /v1/jobs/search 200 response</p><button type="button" class="copy-btn" data-copy-target="search-sample-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="GET /v1/jobs/search 200 response"><code id="search-sample-json">{
   &quot;total&quot;: 1420,
   &quot;page&quot;: 1,
   &quot;limit&quot;: 10,
@@ -1926,7 +1928,7 @@ tr:last-child td{border-block-end:none}
 <section class="section section-divider" id="webhooks">
 <div class="section-head"><div><h2>Real-time job webhooks</h2><p class="muted">Subscribe to HMAC-SHA256 signed <code>job.created</code>, <code>job.updated</code>, and <code>job.expired</code> events with retries and replay.</p></div></div>
 <div class="ep-list"><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-POST">POST</span><code class="ep-path">/v1/webhooks</code></div><span class="pill">Account</span></div><p class="ep-desc">Register a webhook URL with filters for job.created, job.updated, and job.expired.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-GET">GET</span><code class="ep-path">/v1/webhooks</code></div><span class="pill">Account</span></div><p class="ep-desc">List active webhook subscriptions on your account.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-GET">GET</span><code class="ep-path">/v1/webhooks/{webhook_id}</code></div><span class="pill">Account</span></div><p class="ep-desc">Inspect configuration and delivery health for one subscription.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-DELETE">DELETE</span><code class="ep-path">/v1/webhooks/{webhook_id}</code></div><span class="pill">Account</span></div><p class="ep-desc">Disable and remove a webhook subscription.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-GET">GET</span><code class="ep-path">/v1/webhooks/{webhook_id}/deliveries</code></div><span class="pill">Account</span></div><p class="ep-desc">View recent delivery attempts, HTTP status codes, and failed events.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-POST">POST</span><code class="ep-path">/v1/webhooks/{webhook_id}/ping</code></div><span class="pill">Account</span></div><p class="ep-desc">Send a signed test event to verify your listener.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-POST">POST</span><code class="ep-path">/v1/webhooks/{webhook_id}/rotate-secret</code></div><span class="pill">Account</span></div><p class="ep-desc">Rotate the HMAC-SHA256 signing secret with dual-secret overlap.</p></article><article class="ep-item"><div class="ep-top"><div class="ep-sig"><span class="method method-POST">POST</span><code class="ep-path">/v1/webhooks/deliveries/{delivery_id}/replay</code></div><span class="pill">Account</span></div><p class="ep-desc">Re-queue a failed or dead-lettered webhook delivery.</p></article></div>
-<details class="disclosure" style="margin-top:16px"><summary><span>Webhook delivery headers, sample payload, and Python verifier</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><p class="note" style="margin-top:0">Each delivery is a JSON <code>POST</code> with <code>Content-Type: application/json</code> and <code>User-Agent: JobPulse-Webhook/1.0</code>.</p><div class="param-list"><div class="param-row"><span class="param-name">X-JobPulse-Signature</span><p class="param-desc">t=&lt;unix&gt;,v1=&lt;hex&gt;[,v1=&lt;prev_hex&gt;] during secret rotation.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Event-Id</span><p class="param-desc">Stable event identifier such as evt_…</p></div><div class="param-row"><span class="param-name">X-JobPulse-Event-Type</span><p class="param-desc">job.created, job.updated, job.expired, or webhook.ping.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Delivery-Id</span><p class="param-desc">Delivery attempt identifier such as dlv_…</p></div><div class="param-row"><span class="param-name">X-JobPulse-Delivery-Attempt</span><p class="param-desc">Attempt number starting at 1.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Replay</span><p class="param-desc">true only when the delivery was manually replayed.</p></div></div><p class="note" style="margin-top:16px">Signatures use HMAC-SHA256 over the decimal unix timestamp, a dot, and the raw request body bytes. During a secret rotation window the header carries two <code>v1</code> values; accept a match against either.</p><div class="code-box"><div class="code-bar"><p class="code-label">Python verifier</p><button type="button" class="copy-btn" data-copy-target="wh-verify"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="wh-verify">import hashlib
+<details class="disclosure" style="margin-top:16px"><summary><span>Webhook delivery headers, sample payload, and Python verifier</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><p class="note" style="margin-top:0">Each delivery is a JSON <code>POST</code> with <code>Content-Type: application/json</code> and <code>User-Agent: JobPulse-Webhook/1.0</code>.</p><div class="param-list"><div class="param-row"><span class="param-name">X-JobPulse-Signature</span><p class="param-desc">t=&lt;unix&gt;,v1=&lt;hex&gt;[,v1=&lt;prev_hex&gt;] during secret rotation.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Event-Id</span><p class="param-desc">Stable event identifier such as evt_…</p></div><div class="param-row"><span class="param-name">X-JobPulse-Event-Type</span><p class="param-desc">job.created, job.updated, job.expired, or webhook.ping.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Delivery-Id</span><p class="param-desc">Delivery attempt identifier such as dlv_…</p></div><div class="param-row"><span class="param-name">X-JobPulse-Delivery-Attempt</span><p class="param-desc">Attempt number starting at 1.</p></div><div class="param-row"><span class="param-name">X-JobPulse-Replay</span><p class="param-desc">true only when the delivery was manually replayed.</p></div></div><p class="note" style="margin-top:16px">Signatures use HMAC-SHA256 over the decimal unix timestamp, a dot, and the raw request body bytes. During a secret rotation window the header carries two <code>v1</code> values; accept a match against either.</p><div class="code-box"><div class="code-bar"><p class="code-label">Python verifier</p><button type="button" class="copy-btn" data-copy-target="wh-verify"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Python verifier"><code id="wh-verify">import hashlib
 import hmac
 import time
 
@@ -1962,7 +1964,7 @@ def verify_jobpulse_webhook(
     for candidate in signatures:
         matched |= hmac.compare_digest(expected, candidate)
     return matched
-</code></pre></div></div><p class="note" style="margin-top:16px">Example <code>job.created</code> envelope. IDs are shortened for readability; verify the raw request body bytes before parsing JSON.</p><div class="code-box"><div class="code-bar"><p class="code-label">Sample job.created payload</p><button type="button" class="copy-btn" data-copy-target="wh-sample-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="wh-sample-json">{
+</code></pre></div></div><p class="note" style="margin-top:16px">Example <code>job.created</code> envelope. IDs are shortened for readability; verify the raw request body bytes before parsing JSON.</p><div class="code-box"><div class="code-bar"><p class="code-label">Sample job.created payload</p><button type="button" class="copy-btn" data-copy-target="wh-sample-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Sample job.created payload"><code id="wh-sample-json">{
   &quot;id&quot;: &quot;evt_01jf8x2k9m&quot;,
   &quot;type&quot;: &quot;job.created&quot;,
   &quot;api_version&quot;: &quot;2026-12-01&quot;,

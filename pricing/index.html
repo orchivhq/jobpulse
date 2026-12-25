@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1880,15 +1882,15 @@ tr:last-child td{border-block-end:none}
 <div class="wrap">
 <section class="section" id="free-key"><div class="callout"><h2>Direct free signups are temporarily paused</h2><p class="muted">Email <a href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Evaluation%20API%20Key">nightsofkartik@gmail.com</a> (replies within 1 business day) to obtain an evaluation key.</p></div></section>
 <section class="section section-divider" id="direct-plans">
-<div class="section-head"><div><h2>Direct API 30-day credit passes</h2><p class="muted">Free grants 250 jobs/mo. Paid passes grant 30-day credits via one-time PayPal capture (no automatic renewal). Every tier shares the same endpoints and limits.</p></div></div>
+<div class="section-head"><div><h2>Direct API 30-day credit passes</h2><p class="muted">Paid passes grant 30-day credits via one-time PayPal capture (no automatic renewal). Evaluation keys (250 jobs/mo) are issued on request while self-serve signup is paused. Every tier shares the same endpoints and limits.</p></div></div>
 <div class="included-strip"><span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Zero-charge on empty &amp; errors</span><span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Signed webhooks</span><span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>MCP 2025-11-25 server</span><span><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Free count &amp; status checks</span></div>
 <div class="plan-grid"><article class="card"><div class="card-title-row"><h3>Free</h3></div><div class="plan-price">$0<span> / mo</span></div><p class="plan-unit">$0 / 1k jobs</p><p style="color:var(--color-text-secondary);font-weight:650;margin-bottom:6px">250 jobs / mo</p><p>Test live search, webhooks, and MCP tools.</p><div class="card-footer"><a class="btn btn-ghost btn-rect" style="width:100%" href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Evaluation%20API%20Key">Request evaluation key</a><p class="plan-subnote">Replies within 1 business day</p></div></article><article class="card card--highlight"><div class="card-title-row"><h3>Starter</h3><span class="pill pill-accent">Recommended to start</span></div><div class="plan-price">$19<span> / 30 days</span></div><p class="plan-unit">$1.90 / 1k jobs</p><p style="color:var(--color-text-secondary);font-weight:650;margin-bottom:6px">10,000 jobs / 30 days</p><p>Indie job boards, side projects, and client migrations.</p><div class="card-footer"><a class="btn btn-cta btn-rect" style="width:100%" href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Starter%2030-Day%20Pass">Request Starter pass</a><p class="plan-subnote">Replies within 1 business day · checkout finalizing</p></div></article><article class="card"><div class="card-title-row"><h3>Pro</h3></div><div class="plan-price">$59<span> / 30 days</span></div><p class="plan-unit">$1.18 / 1k jobs</p><p style="color:var(--color-text-secondary);font-weight:650;margin-bottom:6px">50,000 jobs / 30 days</p><p>Production job apps and daily enrichment pipelines.</p><div class="card-footer"><a class="btn btn-ghost btn-rect" style="width:100%" href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Pro%2030-Day%20Pass">Request Pro pass</a><p class="plan-subnote">Replies within 1 business day · checkout finalizing</p></div></article><article class="card"><div class="card-title-row"><h3>Scale</h3></div><div class="plan-price">$149<span> / 30 days</span></div><p class="plan-unit">$0.745 / 1k jobs</p><p style="color:var(--color-text-secondary);font-weight:650;margin-bottom:6px">200,000 jobs / 30 days</p><p>Recruiting analytics and high-volume hiring signals.</p><div class="card-footer"><a class="btn btn-ghost btn-rect" style="width:100%" href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Scale%2030-Day%20Pass">Request Scale pass</a><p class="plan-subnote">Replies within 1 business day · checkout finalizing</p></div></article></div>
 <div class="pack-banner"><div><h3>Credit pack · $15 one-time ($3.00 / 1k jobs)</h3><p>5,000 credits. Never expires. Stacks on top of any pass or plan.</p></div><div class="pack-action"><a class="btn btn-ghost btn-rect" href="mailto:nightsofkartik@gmail.com?subject=JobPulse%205%2C000%20Credit%20Pack%20%28%2415%29">Request credit pack</a><p class="plan-subnote" style="min-height:0">Replies within 1 business day</p></div></div>
 <div class="pricing-note"><p><strong>Credit accounting &amp; stacking:</strong> Billed per job returned (1 returned job = 1 credit on <code>GET /v1/jobs/search</code>). Calling <code>GET /v1/jobs/{job_id}</code> bills +1 additional credit if found (0 on 404). <code>GET /v1/companies/hiring</code> bills 1 unit per company returned. <code>/v1/jobs/count</code>, <code>/v1/jobs/status</code>, empty searches, <code>4xx</code> responses, and <code>5xx</code> errors bill 0 credits.</p><p><strong>Non-renewing 30-day passes:</strong> Paid passes expire 30 days after purchase with no automatic renewal; monthly/pass credits spend before non-expiring <code>$15 / 5,000</code> credit packs.</p><p><strong>Rate limits:</strong> 60 req/min on self-serve Free keys and 120 req/min by default on paid plans, shown in <code>RateLimit-Limit</code>, <code>RateLimit-Remaining</code>, and <code>RateLimit-Reset</code> headers.</p><p><strong>Balance, keys &amp; terms:</strong> check your balance with <code>GET /v1/billing/account</code>, manage keys with <code>GET /v1/billing/keys</code>, and review licensing in <a href="/jobpulse/terms/">Terms</a> and <a href="/jobpulse/privacy/">Privacy</a>.</p></div>
 </section>
 <section class="section section-divider" id="marketplaces">
-<div class="section-head"><div><h2>Buy through a marketplace</h2><p class="muted">Same live index served through your preferred platform billing.</p></div></div>
-<div class="cards-3"><article class="card"><div class="card-title-row"><h3>RapidAPI</h3><span class="pill">Coming soon</span></div><p>Starter at $19/mo for 10,000 jobs (matching direct launch pricing). Billed per job returned, with 0 charged on empty searches or 4xx errors.</p><p>Best if your team keeps all API billing inside RapidAPI.</p><div class="card-footer"><span class="note">Direct keys are currently issued on request via email while self-serve checkout is being finalized.</span></div></article><article class="card"><div class="card-title-row"><h3>API.market</h3><span class="pill">Coming soon</span></div><p>Billed per job returned, with 0 charged on empty searches or errors.</p><p>Same live index and per-job unit parity as Direct and RapidAPI.</p><div class="card-footer"><span class="note">Direct keys are currently issued on request via email while self-serve checkout is being finalized.</span></div></article><article class="card"><div class="card-title-row"><h3>Apify Store</h3><span class="pill">Coming soon</span></div><p>Pay-per-event pricing strictly on jobs written to your dataset ($0.00 on empty or failed runs).</p><p>Best for scheduled exports to JSON, CSV, Excel, or webhooks.</p><div class="card-footer"><span class="note">Direct keys are currently issued on request via email while self-serve checkout is being finalized.</span></div></article></div>
+<div class="section-head"><div><h2>Buy through a marketplace</h2><p class="muted">Same live index served through your preferred platform billing. Marketplace listings are finalizing—request a direct key by email above in the meantime.</p></div></div>
+<div class="cards-3"><article class="card"><div class="card-title-row"><h3>RapidAPI</h3><span class="pill">Coming soon</span></div><p>Starter at $19/mo for 10,000 jobs (matching direct launch pricing). Billed per job returned, with 0 charged on empty searches or 4xx errors.</p><p>Best if your team keeps all API billing inside RapidAPI.</p><div class="card-footer"><span class="note">RapidAPI listing finalizing</span></div></article><article class="card"><div class="card-title-row"><h3>API.market</h3><span class="pill">Coming soon</span></div><p>Billed per job returned, with 0 charged on empty searches or errors.</p><p>Same live index and per-job unit parity as Direct and RapidAPI.</p><div class="card-footer"><span class="note">API.market listing finalizing</span></div></article><article class="card"><div class="card-title-row"><h3>Apify Store</h3><span class="pill">Coming soon</span></div><p>Pay-per-event pricing strictly on jobs written to your dataset ($0.00 on empty or failed runs).</p><p>Best for scheduled exports to JSON, CSV, Excel, or webhooks.</p><div class="card-footer"><span class="note">Apify Store listing finalizing</span></div></article></div>
 </section>
 <section class="section section-divider" id="faq">
 <div class="section-head"><div><h2>Frequently asked questions</h2><p class="muted">Billing guarantees, credits, and marketplace pricing.</p></div></div>

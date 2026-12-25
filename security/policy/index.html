@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1882,7 +1884,7 @@ tr:last-child td{border-block-end:none}
 <p>Report security issues or exposed secrets to <a href="mailto:nightsofkartik@gmail.com?subject=JobPulse%20Security%20Report">nightsofkartik@gmail.com</a>. Include the affected endpoint, reproduction steps, and the <code>X-Request-Id</code> response header when available. Avoid testing against other subscribers' keys or running denial-of-service loads.</p>
 <h2 id="opt-out">Employer domain opt-out (24-hour SLA)</h2>
 <p>Any employer may request removal of their domain from the index at any time via <code>POST /v1/opt-out</code>. Requests return a DNS TXT ownership challenge (<code>_jobpulse-optout.&lt;domain&gt;</code>); once verified (or approved by an operator), matching roles are suppressed immediately across all sources.</p>
-<div class="code-box"><div class="code-bar"><p class="code-label">Submit an employer opt-out</p><button type="button" class="copy-btn" data-copy-target="opt-out-curl"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="opt-out-curl">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/opt-out&quot; \
+<div class="code-box"><div class="code-bar"><p class="code-label">Submit an employer opt-out</p><button type="button" class="copy-btn" data-copy-target="opt-out-curl"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Submit an employer opt-out"><code id="opt-out-curl">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/opt-out&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;domain&quot;:&quot;example.com&quot;,&quot;reason&quot;:&quot;owner_request&quot;,&quot;contact_email&quot;:&quot;security@example.com&quot;}&#x27;</code></pre></div></div><h2>Data collection principles</h2>
 <ul><li>Reads public employer job postings only without bypassing logins or access controls.</li><li>Personal contact details inside job descriptions are redacted prior to indexing.</li><li>Billed API responses carry <code>Cache-Control: no-store</code> to prevent cross-account caching.</li></ul>

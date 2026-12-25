@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1874,7 +1876,7 @@ tr:last-child td{border-block-end:none}
 <div id="main" tabindex="-1"><main>
 <div class="page-hero"><div class="wrap">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/jobpulse/">Home</a><span aria-hidden="true">&gt;</span><span aria-current="page">Status</span></nav>
-<div class="article-meta"><span class="pill" data-live-status="checking"><svg class="icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg>Checking live status…</span><span class="note" data-jp-updated="true">Updated 2026-12-25 14:46 UTC</span></div>
+<div class="article-meta"><span class="pill" data-live-status="checking"><svg class="icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg>Checking live status…</span><span class="note" data-jp-updated="true">Updated 2026-12-25 14:54 UTC</span></div>
 <h1>Platform status</h1>
 <p class="lead">Live availability and coverage summary for the JobPulse API. Uptime monitors can poll JSON at <a href="https://jobpulseapi.duckdns.org/v1/status">/v1/status</a>.</p>
 <div class="hero-actions hero-actions-left">
@@ -1885,9 +1887,9 @@ tr:last-child td{border-block-end:none}
 <div class="wrap">
 <section class="section">
 <div class="section-head"><div><h2>Index coverage</h2><p class="muted">Active jobs, hiring companies, and buyer-facing facet distribution.</p></div></div>
-<div class="bento-card"><div class="metric-strip"><div class="metric-item"><div class="metric-value" data-stat="active_jobs">674,797</div><div class="metric-label">Searchable indexed jobs</div><div class="metric-sub">675,300 stored active (unindexed roles excluded by publish gate)</div></div><div class="metric-item"><div class="metric-value" data-stat="companies">55,295</div><div class="metric-label">Hiring companies</div></div><div class="metric-item"><div class="metric-value" data-stat="expired_jobs">89,279</div><div class="metric-label">Expired jobs tracked</div></div></div><div class="bento-stage"><div class="facet-grid"><div class="facet-card"><h3>Top countries</h3><div class="bar-row"><span class="bar-label">US</span><span class="bar-count">279,586</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">DE</span><span class="bar-count">37,247</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div></div><div class="bar-row"><span class="bar-label">FR</span><span class="bar-count">33,545</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">GB</span><span class="bar-count">33,165</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">NL</span><span class="bar-count">26,630</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div><div class="bar-row"><span class="bar-label">CA</span><span class="bar-count">21,715</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div></div><div class="facet-card"><h3>Workplace type</h3><div class="bar-row"><span class="bar-label">unspecified</span><span class="bar-count">345,993</span><div class="bar-track"><div class="bar-fill bar-fill-muted" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">onsite</span><span class="bar-count">131,609</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:38%"></div></div></div><div class="bar-row"><span class="bar-label">remote</span><span class="bar-count">98,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:29%"></div></div></div><div class="bar-row"><span class="bar-label">hybrid</span><span class="bar-count">98,469</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:28%"></div></div></div></div><div class="facet-card facet-card-skills"><h3>Top skills</h3><div class="bar-row"><span class="bar-label">python</span><span class="bar-count">52,339</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">excel</span><span class="bar-count">41,602</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:79%"></div></div></div><div class="bar-row"><span class="bar-label">crm</span><span class="bar-count">40,998</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:78%"></div></div></div><div class="bar-row"><span class="bar-label">project_management</span><span class="bar-count">37,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:72%"></div></div></div><div class="bar-row"><span class="bar-label">sql</span><span class="bar-count">30,329</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:58%"></div></div></div><div class="bar-row"><span class="bar-label">aws</span><span class="bar-count">29,140</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:56%"></div></div></div></div></div></div></div>
+<div class="bento-card"><div class="metric-strip"><div class="metric-item"><div class="metric-value" data-stat="active_jobs">674,770</div><div class="metric-label">Searchable indexed jobs</div><div class="metric-sub">675,271 stored active (roles without a description or valid salary are excluded from search)</div></div><div class="metric-item"><div class="metric-value" data-stat="companies">55,295</div><div class="metric-label">Hiring companies</div></div><div class="metric-item"><div class="metric-value" data-stat="expired_jobs">89,311</div><div class="metric-label">Expired jobs tracked</div></div></div><div class="bento-stage"><div class="facet-grid"><div class="facet-card"><h3>Top countries</h3><div class="bar-row"><span class="bar-label">US</span><span class="bar-count">279,587</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">DE</span><span class="bar-count">37,245</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div></div><div class="bar-row"><span class="bar-label">FR</span><span class="bar-count">33,545</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">GB</span><span class="bar-count">33,155</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">NL</span><span class="bar-count">26,630</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div><div class="bar-row"><span class="bar-label">CA</span><span class="bar-count">21,722</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div></div><div class="facet-card"><h3>Workplace type</h3><div class="bar-row"><span class="bar-label">unspecified</span><span class="bar-count">345,768</span><div class="bar-track"><div class="bar-fill bar-fill-muted" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">onsite</span><span class="bar-count">131,704</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:38%"></div></div></div><div class="bar-row"><span class="bar-label">remote</span><span class="bar-count">98,834</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:29%"></div></div></div><div class="bar-row"><span class="bar-label">hybrid</span><span class="bar-count">98,464</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:28%"></div></div></div></div><div class="facet-card facet-card-skills"><h3>Top skills</h3><div class="bar-row"><span class="bar-label">python</span><span class="bar-count">52,327</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">excel</span><span class="bar-count">41,599</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:79%"></div></div></div><div class="bar-row"><span class="bar-label">crm</span><span class="bar-count">40,998</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:78%"></div></div></div><div class="bar-row"><span class="bar-label">project_management</span><span class="bar-count">37,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:72%"></div></div></div><div class="bar-row"><span class="bar-label">sql</span><span class="bar-count">30,314</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:58%"></div></div></div><div class="bar-row"><span class="bar-label">aws</span><span class="bar-count">29,128</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:56%"></div></div></div></div></div></div></div>
 </section>
-<section class="section section-divider"><div class="ep-list"><article class="ep-item"><div class="ep-top"><strong>Job listings store</strong><span class="pill" data-status-check="job_repo">Checking…</span></div><p class="ep-desc">Active listings, hiring companies, and expiry tracking.</p></article><article class="ep-item"><div class="ep-top"><strong>Search index</strong><span class="pill" data-status-check="search_index">Checking…</span></div><p class="ep-desc">Keyword, geo, compensation, skill, and status queries.</p></article><article class="ep-item"><div class="ep-top"><strong>Billing &amp; auth</strong><span class="pill pill-ok">Active</span></div><p class="ep-desc">Zero-charge metering active across direct and marketplace routes.</p></article></div></section>
+<section class="section section-divider"><div class="ep-list"><article class="ep-item"><div class="ep-top"><strong>Job listings store</strong><span class="pill" data-status-check="job_repo">Checking…</span></div><p class="ep-desc">Active listings, hiring companies, and expiry tracking.</p></article><article class="ep-item"><div class="ep-top"><strong>Search index</strong><span class="pill" data-status-check="search_index">Checking…</span></div><p class="ep-desc">Keyword, geo, compensation, skill, and status queries.</p></article><article class="ep-item"><div class="ep-top"><strong>Billing &amp; auth</strong><span class="pill" data-status-check="billing">Checking…</span></div><p class="ep-desc">Zero-charge metering active across direct and marketplace routes.</p></article></div></section>
 </div></main></div>
 <div class="wrap"><footer class="footer">
 <div class="footer-brand"><a class="brand" href="/jobpulse/"><svg class="brand-logo" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-ftr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38CCF8"/><stop offset="55%" stop-color="#2458E6"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-ftr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-ftr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-ftr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#8CE826" fill-opacity="0.48"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a><span>Live employer job listings via REST, webhooks, and MCP with zero-charge on empty results and errors.</span></div>
@@ -2067,6 +2069,8 @@ tr:last-child td{border-block-end:none}
     if(repoPill){ repoPill.className = "pill pill-warn"; repoPill.textContent = "Unavailable"; }
     var idxPill = document.querySelector('[data-status-check="search_index"]');
     if(idxPill){ idxPill.className = "pill pill-warn"; idxPill.textContent = "Unavailable"; }
+    var billPill = document.querySelector('[data-status-check="billing"]');
+    if(billPill){ billPill.className = "pill pill-warn"; billPill.textContent = "Unavailable"; }
   }
   var isStatus = window.location.pathname.indexOf("/status") !== -1;
   fetch(apiBase + "/portal/api/overview", {headers: {"Accept": "application/json"}})
@@ -2116,6 +2120,11 @@ tr:last-child td{border-block-end:none}
       if(idxPill){
         idxPill.className = idxOk ? "pill pill-ok" : "pill pill-warn";
         idxPill.textContent = idxOk ? "Reachable" : "Unavailable";
+      }
+      var billPill = document.querySelector('[data-status-check="billing"]');
+      if(billPill){
+        billPill.className = "pill pill-ok";
+        billPill.textContent = "Active";
       }
       var pill = document.querySelector("[data-live-status]");
       if(repoOk && idxOk){

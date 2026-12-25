@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1931,18 +1933,18 @@ tr:last-child td{border-block-end:none}
 <div class="sandbox-meta"><div id="sb-meta" class="meta-pills" aria-live="polite"><span class="note">Loading live results…</span></div><div class="view-toggle" role="group" aria-label="Result view"><button id="sb-view-cards" type="button" aria-pressed="true"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Cards</button><button id="sb-view-json" type="button" aria-pressed="false"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 5-3 14"/></svg>Raw JSON</button></div></div>
 <div id="sb-cards" class="sandbox-results" aria-live="polite"></div>
 <div id="sb-more-wrap" class="mobile-more-wrap hidden"><button id="sb-more-btn" type="button" class="btn btn-ghost btn-sm btn-rect" data-has-extra="false">Show all 5 results</button></div>
-<div id="sb-json-wrap" class="hidden" style="margin-top:14px"><div class="code-box"><div class="code-bar"><p class="code-label">Live JSON response</p><button type="button" class="copy-btn" data-copy-target="sb-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="sb-json">{}</code></pre></div></div></div>
+<div id="sb-json-wrap" class="hidden" style="margin-top:14px"><div class="code-box"><div class="code-bar"><p class="code-label">Live JSON response</p><button type="button" class="copy-btn" data-copy-target="sb-json"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Live JSON response"><code id="sb-json">{}</code></pre></div></div></div>
 </div></section>
 <section class="section section-divider" id="start">
-<div class="section-head"><div><h2>Start calling the API in three steps</h2><p class="muted">Create a key, send a REST query or connect MCP, and inspect billing units in response headers.</p></div><a class="btn btn-ghost btn-sm" href="/jobpulse/endpoints/">Explore API endpoints<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<div class="section-head"><div><h2>Start calling the API in three steps</h2><p class="muted">Test live queries in the sandbox or request an access key, then call REST or MCP and inspect billing units in response headers.</p></div><a class="btn btn-ghost btn-sm" href="/jobpulse/endpoints/">Explore API endpoints<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 <div class="steps-3">
 <article class="step-card"><span class="step-num">1</span><h3>Choose your access channel</h3><p>Pick a direct 30-day credit pass or marketplace plan on <a href="/jobpulse/pricing/">/pricing</a>, or test live queries in the sandbox above.</p></article>
 <article class="step-card"><span class="step-num">2</span><h3>Query REST or connect MCP</h3><p>Send <code>Authorization: Bearer &lt;key&gt;</code> to <code>/v1/jobs/search</code> or paste <code>/v1/mcp</code> into Claude or Cursor.</p></article>
 <article class="step-card"><span class="step-num">3</span><h3>Scale direct or on a platform</h3><p>Upgrade via PayPal, add a non-expiring 5,000-credit pack, or subscribe through RapidAPI, API.market, or Apify.</p></article>
 </div>
-<div class="tabs" data-tabs="home-qs"><div class="tab-bar" role="tablist" aria-label="Quickstart language"><button type="button" role="tab" class="tab-btn" id="home-qs-tab-0" aria-controls="home-qs-panel-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-1" aria-controls="home-qs-panel-1" aria-selected="false" tabindex="-1">Python</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-2" aria-controls="home-qs-panel-2" aria-selected="false" tabindex="-1">Node.js</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-3" aria-controls="home-qs-panel-3" aria-selected="false" tabindex="-1">MCP</button></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-0" aria-labelledby="home-qs-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">REST search (cURL)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="home-qs-code-0">curl -sS &quot;https://jobpulseapi.duckdns.org/v1/jobs/search?q=staff%20backend%20engineer&amp;limit=10&quot; \
+<div class="tabs" data-tabs="home-qs"><div class="tab-bar" role="tablist" aria-label="Quickstart language"><button type="button" role="tab" class="tab-btn" id="home-qs-tab-0" aria-controls="home-qs-panel-0" aria-selected="true" tabindex="0">cURL</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-1" aria-controls="home-qs-panel-1" aria-selected="false" tabindex="-1">Python</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-2" aria-controls="home-qs-panel-2" aria-selected="false" tabindex="-1">Node.js</button><button type="button" role="tab" class="tab-btn" id="home-qs-tab-3" aria-controls="home-qs-panel-3" aria-selected="false" tabindex="-1">MCP</button></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-0" aria-labelledby="home-qs-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">REST search (cURL)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="REST search (cURL)"><code id="home-qs-code-0">curl -sS &quot;https://jobpulseapi.duckdns.org/v1/jobs/search?q=staff%20backend%20engineer&amp;limit=10&quot; \
   -H &quot;Authorization: Bearer $JOBPULSE_API_KEY&quot;
-</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-1" aria-labelledby="home-qs-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">REST search (Python httpx)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="home-qs-code-1">import os
+</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-1" aria-labelledby="home-qs-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">REST search (Python httpx)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="REST search (Python httpx)"><code id="home-qs-code-1">import os
 import httpx
 
 resp = httpx.get(
@@ -1954,24 +1956,24 @@ resp = httpx.get(
 resp.raise_for_status()
 data = resp.json()
 print(resp.headers[&quot;X-JobPulse-Zero-Charge&quot;], data[&quot;total&quot;], len(data[&quot;jobs&quot;]))
-</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-2" aria-labelledby="home-qs-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">REST search (Node.js server-side)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="home-qs-code-2">const res = await fetch(
+</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-2" aria-labelledby="home-qs-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">REST search (Node.js server-side)</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="REST search (Node.js server-side)"><code id="home-qs-code-2">const res = await fetch(
   &quot;https://jobpulseapi.duckdns.org/v1/jobs/search?q=staff%20backend%20engineer&amp;limit=10&quot;,
   { headers: { Authorization: `Bearer ${process.env.JOBPULSE_API_KEY}` } }
 );
 if (!res.ok) throw new Error(`JobPulse ${res.status}: ${await res.text()}`);
 const data = await res.json();
 console.log(res.headers.get(&quot;X-JobPulse-Zero-Charge&quot;), data.total, data.jobs.length);
-</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-3" aria-labelledby="home-qs-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code MCP setup</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="home-qs-code-3">claude mcp add --scope user --transport http jobs-api \
+</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="home-qs-panel-3" aria-labelledby="home-qs-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code MCP setup</p><button type="button" class="copy-btn" data-copy-target="home-qs-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre" tabindex="0" role="region" aria-label="Claude Code MCP setup"><code id="home-qs-code-3">claude mcp add --scope user --transport http jobs-api \
   https://jobpulseapi.duckdns.org/v1/mcp \
   --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div></div></div></section>
 <section class="section section-divider" id="live-index">
 <div class="bento-card"><div class="section-head" style="margin-bottom:18px"><div><h2>Live index coverage</h2><p class="muted">Real-time totals across active roles, hiring companies, countries, and skills.</p></div><span class="pill pill-ok" data-live-status="ok"><svg class="icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></svg>Live index</span></div>
-<div class="metric-strip"><div class="metric-item"><div class="metric-value" data-stat="active_jobs">674,797</div><div class="metric-label">Searchable indexed jobs</div><div class="metric-sub">675,300 stored active (unindexed roles excluded by publish gate)</div></div><div class="metric-item"><div class="metric-value" data-stat="companies">55,295</div><div class="metric-label">Hiring companies</div></div><div class="metric-item"><div class="metric-value" data-stat="expired_jobs">89,279</div><div class="metric-label">Expired jobs tracked</div></div></div>
-<div class="bento-stage"><div class="facet-grid"><div class="facet-card"><h3>Top countries</h3><div class="bar-row"><span class="bar-label">US</span><span class="bar-count">279,586</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">DE</span><span class="bar-count">37,247</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div></div><div class="bar-row"><span class="bar-label">FR</span><span class="bar-count">33,545</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">GB</span><span class="bar-count">33,165</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">NL</span><span class="bar-count">26,630</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div><div class="bar-row"><span class="bar-label">CA</span><span class="bar-count">21,715</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div></div><div class="facet-card"><h3>Workplace type</h3><div class="bar-row"><span class="bar-label">unspecified</span><span class="bar-count">345,993</span><div class="bar-track"><div class="bar-fill bar-fill-muted" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">onsite</span><span class="bar-count">131,609</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:38%"></div></div></div><div class="bar-row"><span class="bar-label">remote</span><span class="bar-count">98,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:29%"></div></div></div><div class="bar-row"><span class="bar-label">hybrid</span><span class="bar-count">98,469</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:28%"></div></div></div></div><div class="facet-card facet-card-skills"><h3>Top skills</h3><div class="bar-row"><span class="bar-label">python</span><span class="bar-count">52,339</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">excel</span><span class="bar-count">41,602</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:79%"></div></div></div><div class="bar-row"><span class="bar-label">crm</span><span class="bar-count">40,998</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:78%"></div></div></div><div class="bar-row"><span class="bar-label">project_management</span><span class="bar-count">37,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:72%"></div></div></div><div class="bar-row"><span class="bar-label">sql</span><span class="bar-count">30,329</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:58%"></div></div></div><div class="bar-row"><span class="bar-label">aws</span><span class="bar-count">29,140</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:56%"></div></div></div></div></div></div><p class="note" style="margin:12px 0 0">Workplace chart shows muted gray for unspecified roles. Stored database totals may exceed searchable indexed jobs because listings without descriptions or valid compensation are filtered by the publish gate.</p></div></section>
+<div class="metric-strip"><div class="metric-item"><div class="metric-value" data-stat="active_jobs">674,770</div><div class="metric-label">Searchable indexed jobs</div><div class="metric-sub">675,271 stored active (roles without a description or valid salary are excluded from search)</div></div><div class="metric-item"><div class="metric-value" data-stat="companies">55,295</div><div class="metric-label">Hiring companies</div></div><div class="metric-item"><div class="metric-value" data-stat="expired_jobs">89,311</div><div class="metric-label">Expired jobs tracked</div></div></div>
+<div class="bento-stage"><div class="facet-grid"><div class="facet-card"><h3>Top countries</h3><div class="bar-row"><span class="bar-label">US</span><span class="bar-count">279,587</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">DE</span><span class="bar-count">37,245</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div></div><div class="bar-row"><span class="bar-label">FR</span><span class="bar-count">33,545</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">GB</span><span class="bar-count">33,155</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div></div><div class="bar-row"><span class="bar-label">NL</span><span class="bar-count">26,630</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div></div><div class="bar-row"><span class="bar-label">CA</span><span class="bar-count">21,722</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div></div><div class="facet-card"><h3>Workplace type</h3><div class="bar-row"><span class="bar-label">unspecified</span><span class="bar-count">345,768</span><div class="bar-track"><div class="bar-fill bar-fill-muted" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">onsite</span><span class="bar-count">131,704</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:38%"></div></div></div><div class="bar-row"><span class="bar-label">remote</span><span class="bar-count">98,834</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:29%"></div></div></div><div class="bar-row"><span class="bar-label">hybrid</span><span class="bar-count">98,464</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:28%"></div></div></div></div><div class="facet-card facet-card-skills"><h3>Top skills</h3><div class="bar-row"><span class="bar-label">python</span><span class="bar-count">52,327</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:100%"></div></div></div><div class="bar-row"><span class="bar-label">excel</span><span class="bar-count">41,599</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:79%"></div></div></div><div class="bar-row"><span class="bar-label">crm</span><span class="bar-count">40,998</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:78%"></div></div></div><div class="bar-row"><span class="bar-label">project_management</span><span class="bar-count">37,726</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:72%"></div></div></div><div class="bar-row"><span class="bar-label">sql</span><span class="bar-count">30,314</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:58%"></div></div></div><div class="bar-row"><span class="bar-label">aws</span><span class="bar-count">29,128</span><div class="bar-track"><div class="bar-fill bar-fill-ok" style="width:56%"></div></div></div></div></div></div><p class="note" style="margin:12px 0 0">Workplace chart shows muted gray for unspecified roles. Stored database totals may exceed searchable indexed jobs because listings without a description or valid salary are excluded from search.</p></div></section>
 <section class="section section-divider" id="pricing-teaser">
-<div class="pricing-teaser"><div class="section-head" style="margin-bottom:0"><div><h2>Pay per returned job across direct and marketplace plans</h2><p class="muted">Webhooks, MCP, free count checks, and zero-charge empty responses are included on every tier. Stackable $15 / 5,000-credit packs never expire.</p></div><a class="btn btn-cta btn-sm" href="/jobpulse/pricing/">View pricing &amp; get key<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+<div class="pricing-teaser"><div class="section-head" style="margin-bottom:0"><div><h2>Pay per returned job across direct and marketplace plans</h2><p class="muted">Webhooks, MCP, free count checks, and zero-charge empty responses are included on every tier. Stackable $15 / 5,000-credit packs never expire.</p></div><a class="btn btn-cta btn-sm" href="/jobpulse/pricing/">View pricing &amp; access<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
 <div class="teaser-tiers"><div class="teaser-tier"><strong>Free</strong><span class="teaser-price">$0/mo</span><span class="teaser-quota">250 jobs / mo</span></div><div class="teaser-tier teaser-tier--popular"><strong>Starter</strong><span class="teaser-price">$19 / 30 days</span><span class="teaser-quota">10,000 jobs / 30 days</span></div><div class="teaser-tier"><strong>Pro</strong><span class="teaser-price">$59 / 30 days</span><span class="teaser-quota">50,000 jobs / 30 days</span></div><div class="teaser-tier"><strong>Scale</strong><span class="teaser-price">$149 / 30 days</span><span class="teaser-quota">200,000 jobs / 30 days</span></div></div>
-<div class="teaser-foot"><div class="teaser-channels"><span class="pill pill-ok">Direct API · Active</span><span class="pill">RapidAPI · Soon</span><span class="pill">API.market · Soon</span><span class="pill">Apify Store · Soon</span></div><a class="note benchmark-link" href="/jobpulse/compare/">View live latency benchmark</a></div></div></section>
+<div class="teaser-foot"><div class="teaser-channels"><span class="pill">Direct API · Email request</span><span class="pill">RapidAPI · Soon</span><span class="pill">API.market · Soon</span><span class="pill">Apify Store · Soon</span></div><a class="note benchmark-link" href="/jobpulse/compare/">View live latency benchmark</a></div></div></section>
 <section class="section-tight">
 <div class="cta-band"><h2>Test JobPulse against your own queries</h2><p class="lead">Try the live sandbox above without a key, or pick a direct 30-day credit pass or marketplace plan with webhooks and MCP access.</p><div class="hero-actions"><a class="btn btn-cta" href="/jobpulse/pricing/">View pricing &amp; access<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><a class="btn btn-ghost" href="/jobpulse/endpoints/">Read API reference</a></div></div></section>
 </div>
@@ -2407,6 +2409,8 @@ console.log(res.headers.get(&quot;X-JobPulse-Zero-Charge&quot;), data.total, dat
     if(repoPill){ repoPill.className = "pill pill-warn"; repoPill.textContent = "Unavailable"; }
     var idxPill = document.querySelector('[data-status-check="search_index"]');
     if(idxPill){ idxPill.className = "pill pill-warn"; idxPill.textContent = "Unavailable"; }
+    var billPill = document.querySelector('[data-status-check="billing"]');
+    if(billPill){ billPill.className = "pill pill-warn"; billPill.textContent = "Unavailable"; }
   }
   var isStatus = window.location.pathname.indexOf("/status") !== -1;
   fetch(apiBase + "/portal/api/overview", {headers: {"Accept": "application/json"}})
@@ -2456,6 +2460,11 @@ console.log(res.headers.get(&quot;X-JobPulse-Zero-Charge&quot;), data.total, dat
       if(idxPill){
         idxPill.className = idxOk ? "pill pill-ok" : "pill pill-warn";
         idxPill.textContent = idxOk ? "Reachable" : "Unavailable";
+      }
+      var billPill = document.querySelector('[data-status-check="billing"]');
+      if(billPill){
+        billPill.className = "pill pill-ok";
+        billPill.textContent = "Active";
       }
       var pill = document.querySelector("[data-live-status]");
       if(repoOk && idxOk){

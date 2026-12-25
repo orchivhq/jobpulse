@@ -898,7 +898,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   background:var(--color-bg-elevated);
   color:var(--color-text-primary);
   font-family:inherit;
-  font-size:.94rem;
+  font-size:1rem;
   transition:border-color 140ms var(--ease-out),background-color 140ms var(--ease-out);
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
@@ -942,7 +942,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   border:1px solid var(--color-border-subtle);
   font-size:.84rem;
 }
-.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0}
+.meta-pills{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
 .view-toggle{
   display:inline-flex;
   background:var(--color-bg-canvas);
@@ -1049,7 +1049,7 @@ p{margin:0 0 12px;text-wrap:pretty}
   padding-top:14px;
 }
 .job-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
-.job-card-foot{flex-shrink:0}
+.job-card-foot{flex-shrink:0;margin-inline-start:auto}
 .mobile-more-wrap{display:none;margin-top:12px;text-align:center}
 
 /* 3-step onboarding grid */
@@ -1195,11 +1195,7 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .bento-stage{
   border-radius:var(--radius-md);
-  background-color:var(--color-bg-canvas);
-  background-image:
-    linear-gradient(to right,rgba(148,160,178,.07) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(148,160,178,.07) 1px,transparent 1px);
-  background-size:24px 24px;
+  background:var(--color-bg-canvas);
   border:1px solid var(--color-border-subtle);
   padding:18px;
 }
@@ -1543,6 +1539,11 @@ tr:last-child td{border-block-end:none}
   scrollbar-width:thin;
   scrollbar-color:var(--color-border-code-strong) transparent;
 }
+.pre:focus-visible{
+  outline:2px solid var(--color-accent-solid);
+  outline-offset:-2px;
+  border-radius:0 0 var(--radius-md) var(--radius-md);
+}
 
 /* Callouts */
 .callout{
@@ -1664,7 +1665,7 @@ tr:last-child td{border-block-end:none}
 }
 .footer-brand{display:grid;gap:8px;max-width:380px}
 .footer-links{display:flex;gap:10px 18px;flex-wrap:wrap}
-.footer-links a{color:var(--color-text-muted);font-weight:580}
+.footer-links a{display:inline-flex;align-items:center;min-height:24px;padding-block:2px;color:var(--color-text-muted);font-weight:580}
 
 /* Hover treatments strictly gated for hover-capable pointers (better-ui) */
 @media (hover:hover) and (pointer:fine){
@@ -1690,10 +1691,10 @@ tr:last-child td{border-block-end:none}
 /* One intentional first-load hero fan entrance (prefers-reduced-motion opt-in) */
 @media (prefers-reduced-motion:no-preference){
   @keyframes fanRise{
-    from{opacity:0;transform:translateY(calc(var(--fan-y) + 18px)) rotate(var(--fan-rot)) scale(.97)}
-    to{opacity:1;transform:translateY(var(--fan-y)) rotate(var(--fan-rot)) scale(1)}
+    from{transform:translateY(calc(var(--fan-y) + 14px)) rotate(var(--fan-rot))}
+    to{transform:translateY(var(--fan-y)) rotate(var(--fan-rot))}
   }
-  .fan-card{animation:fanRise 360ms var(--ease-out) both}
+  .fan-card{animation:fanRise 320ms var(--ease-out) backwards}
   .fan-card--1{animation-delay:40ms}
   .fan-card--2{animation-delay:80ms}
   .fan-card--3{animation-delay:0ms}
@@ -1814,6 +1815,7 @@ tr:last-child td{border-block-end:none}
   .facet-grid{grid-template-columns:1fr}
   .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
+  .meta-pills .pill{white-space:normal;line-height:1.35;text-align:start;max-width:100%;overflow-wrap:anywhere}
   .job-card{padding:14px}
   .job-card[data-mobile-extra="true"]{display:none}
   .sandbox-results.show-all .job-card[data-mobile-extra="true"]{display:flex}
@@ -1884,13 +1886,13 @@ tr:last-child td{border-block-end:none}
 <div class="wrap">
 <section class="section" id="probe">
 <div class="section-head"><div><h2>Live probe on this deployment</h2><p class="muted">Timed search and count execution on an empty query.</p></div></div>
-<div class="card probe-card"><div class="metric-strip" style="margin-bottom:10px;padding-bottom:14px"><div class="metric-item"><div class="metric-value" data-probe="search_latency_ms">760.67 ms</div><div class="metric-label">Live search probe</div></div><div class="metric-item"><div class="metric-value" data-probe="count_latency_ms">394.55 ms</div><div class="metric-label">Live count probe</div></div><div class="metric-item"><div class="metric-value" data-probe="jobs_returned">10</div><div class="metric-label" data-probe="jobs_label">Jobs returned (of 674,797 · count 674,797)</div></div><div class="metric-item"><div class="metric-value" data-probe="index_state"><span class="ok">Populated</span></div><div class="metric-label">Index state</div></div></div><p class="note" data-probe="index_note" style="margin:0">Probe returned 10 of 674,797 matching jobs.</p></div>
+<div class="card probe-card"><div class="metric-strip" style="margin-bottom:10px;padding-bottom:14px"><div class="metric-item"><div class="metric-value" data-probe="search_latency_ms">818.01 ms</div><div class="metric-label">Live search probe</div></div><div class="metric-item"><div class="metric-value" data-probe="count_latency_ms">751.35 ms</div><div class="metric-label">Live count probe</div></div><div class="metric-item"><div class="metric-value" data-probe="jobs_returned">10</div><div class="metric-label" data-probe="jobs_label">Jobs returned (of 674,770 · count 674,770)</div></div><div class="metric-item"><div class="metric-value" data-probe="index_state"><span class="ok">Populated</span></div><div class="metric-label">Index state</div></div></div><p class="note" data-probe="index_note" style="margin:0">Probe returned 10 of 674,770 matching jobs.</p></div>
 </section>
 <section class="section section-divider" id="comparison">
 <div class="section-head"><div><h2>Side-by-side metrics</h2><p class="muted">Reference columns audited 2026-12-22; JobPulse measured live above.</p></div></div>
 <div class="table-wrap table-responsive-cards"><table>
 <thead><tr><th>Metric</th><th>JobPulse (live)</th><th>JSearch (audited)</th><th>Active Jobs DB (audited)</th></tr></thead>
-<tbody><tr><td data-metric="true">Measured probe latency</td><td data-label="JobPulse (live)"><div class="cell-val"><span data-probe="table_latency"><strong>760.67 ms</strong> search · 394.55 ms count</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><strong class="tnum">6,668 ms</strong></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><strong class="tnum">849 ms</strong></div></td></tr><tr><td data-metric="true">RapidAPI subscribers</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="muted">First-party API (direct + marketplaces)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="tnum">93,179</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="tnum">8,618</span></div></td></tr><tr><td data-metric="true">RapidAPI rating</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="muted">Not applicable</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="tnum">2.9★ / 491 votes</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="tnum">3.0★ / 140 votes</span></div></td></tr><tr><td data-metric="true">Price per 1,000 jobs / req</td><td data-label="JobPulse (live)"><div class="cell-val">Starter $1.90 / 1k jobs · Pro $1.18 / 1k jobs · Scale $0.745 / 1k jobs · Credit pack $3.00 / 1k jobs (billed per returned job)</div></td><td data-label="JSearch (audited)"><div class="cell-val">$2.50 / 1k req</div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val">$17.50 / 1k req</div></td></tr><tr><td data-metric="true">Empty results billed</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">No (0 units)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="warn">Charged</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Errors billed</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">No (0 units)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="warn">Charged</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Webhooks</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">Included</span> (signed, retried, replayable)</div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Expired-job tracking</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">Built in</span> (status + expiry events)</div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val">Expired API add-on</div></td></tr></tbody>
+<tbody><tr><td data-metric="true">Measured probe latency</td><td data-label="JobPulse (live)"><div class="cell-val"><span data-probe="table_latency"><strong>818.01 ms</strong> search · 751.35 ms count</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><strong class="tnum">6,668 ms</strong></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><strong class="tnum">849 ms</strong></div></td></tr><tr><td data-metric="true">RapidAPI subscribers</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="muted">First-party API (direct + marketplaces)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="tnum">93,179</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="tnum">8,618</span></div></td></tr><tr><td data-metric="true">RapidAPI rating</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="muted">Not applicable</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="tnum">2.9★ / 491 votes</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="tnum">3.0★ / 140 votes</span></div></td></tr><tr><td data-metric="true">Price per 1,000 jobs / req</td><td data-label="JobPulse (live)"><div class="cell-val">Starter $1.90 / 1k jobs · Pro $1.18 / 1k jobs · Scale $0.745 / 1k jobs · Credit pack $3.00 / 1k jobs (billed per returned job)</div></td><td data-label="JSearch (audited)"><div class="cell-val">$2.50 / 1k req</div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val">$17.50 / 1k req</div></td></tr><tr><td data-metric="true">Empty results billed</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">No (0 units)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="warn">Charged</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Errors billed</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">No (0 units)</span></div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="warn">Charged</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Webhooks</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">Included</span> (signed, retried, replayable)</div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td></tr><tr><td data-metric="true">Expired-job tracking</td><td data-label="JobPulse (live)"><div class="cell-val"><span class="ok">Built in</span> (status + expiry events)</div></td><td data-label="JSearch (audited)"><div class="cell-val"><span class="muted">Not listed (audited 2026-12-22)</span></div></td><td data-label="Active Jobs DB (audited)"><div class="cell-val">Expired API add-on</div></td></tr></tbody>
 </table></div>
 </section>
 <section class="section section-divider" id="fit">
