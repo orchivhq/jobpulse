@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.">
+<link rel="canonical" href="https://orchivhq.github.io/jobpulse/blog/drop-in-legacy-api-migration/">
+<meta property="og:title" content="Migrate existing job search clients without rewriting your parser | JobPulse">
+<meta property="og:description" content="Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.">
+<meta property="og:url" content="https://orchivhq.github.io/jobpulse/blog/drop-in-legacy-api-migration/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JobPulse API">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Migrate existing job search clients without rewriting your parser | JobPulse">
+<meta name="twitter:description" content="Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.">
 <link rel="icon" type="image/svg+xml" href="/jobpulse/portal/static/logo.svg">
-<title>Migrate existing job search clients without rewriting your parser — JobPulse</title>
+<title>Migrate existing job search clients without rewriting your parser | JobPulse</title>
 <style>
 @font-face{
   font-family:"Manrope";
@@ -65,9 +75,13 @@
   --color-bg-subtle:var(--slate-50);
   --color-bg-code:var(--slate-950);
   --color-bg-code-bar:#131b2e;
+  --color-bg-code-hover:#232c3d;
   --color-border-code:#24304a;
-  --color-text-code:#e2e8f0;
+  --color-border-code-strong:var(--slate-700);
+  --color-text-code:var(--slate-100);
+  --color-text-code-strong:var(--slate-200);
   --color-text-code-muted:#94a3b8;
+  --color-bg-hover-tint:#eef2f9;
 
   --color-text-primary:var(--slate-900);
   --color-text-secondary:var(--slate-700);
@@ -538,8 +552,9 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
 .input:focus-visible,.select:focus-visible{
-  outline:none;
-  border-color:var(--color-accent-solid);
+  outline:2px solid var(--cobalt-700);
+  outline-offset:1px;
+  border-color:var(--cobalt-700);
   box-shadow:0 0 0 3px var(--cobalt-100);
 }
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
@@ -804,6 +819,37 @@ p{margin:0 0 12px;text-wrap:pretty}
 .bar-track{grid-column:1 / -1;height:6px;background:var(--color-bg-subtle);border-radius:var(--radius-pill);overflow:hidden}
 .bar-fill{height:100%;background:var(--color-accent-solid);border-radius:var(--radius-pill)}
 .bar-fill-ok{background:var(--color-status-ok)}
+.bar-fill-muted{background:var(--slate-500)}
+.breadcrumbs{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  font-size:.82rem;
+  color:var(--color-text-muted);
+  margin-bottom:10px;
+}
+.breadcrumbs a{color:var(--color-text-secondary);font-weight:600}
+.breadcrumbs [aria-hidden="true"]{color:var(--slate-500)}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.benchmark-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding-block:4px;
+  font-weight:620;
+  color:var(--color-accent-solid);
+}
 
 /* Mobile-safe endpoint/header/tool card list (replaces wide scrolling tables) */
 .ep-list{display:grid;gap:10px}
@@ -1043,8 +1089,8 @@ tr:last-child td{border-block-end:none}
   align-items:center;
   gap:5px;
   background:transparent;
-  border:1px solid #334155;
-  color:#cbd5e1;
+  border:1px solid var(--color-border-code-strong);
+  color:var(--color-text-code-strong);
   font-size:.78rem;
   font-family:inherit;
   font-weight:580;
@@ -1054,7 +1100,18 @@ tr:last-child td{border-block-end:none}
   cursor:pointer;
   touch-action:manipulation;
 }
-.copy-btn:hover{background:#232c3d;color:var(--slate-0)}
+.copy-btn:hover{background:var(--color-bg-code-hover);color:var(--slate-0)}
+.pre-wrap{position:relative}
+.pre-wrap::after{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-end:0;
+  width:24px;
+  pointer-events:none;
+  background:linear-gradient(to right,transparent,var(--color-bg-code));
+  opacity:.8;
+}
 .pre{
   margin:0;
   padding:14px 16px;
@@ -1064,7 +1121,7 @@ tr:last-child td{border-block-end:none}
   color:var(--color-text-code);
   white-space:pre;
   scrollbar-width:thin;
-  scrollbar-color:#334155 transparent;
+  scrollbar-color:var(--color-border-code-strong) transparent;
 }
 
 /* Callouts */
@@ -1105,11 +1162,20 @@ tr:last-child td{border-block-end:none}
   margin:8px 0 4px;
 }
 .plan-price span{font-size:.88rem;font-weight:560;color:var(--color-text-muted);letter-spacing:0}
+.plan-unit{
+  font-size:.82rem;
+  font-weight:650;
+  color:var(--color-accent-solid);
+  font-variant-numeric:tabular-nums;
+  margin:0 0 8px;
+}
+.plan-grid .card{height:100%}
+.plan-grid .card-footer{display:flex;flex-direction:column;justify-content:flex-end;margin-top:auto;padding-top:16px}
 .plan-subnote{
   margin:6px 0 0;
   text-align:center;
   font-size:.78rem;
-  min-height:1.25em;
+  min-height:2.4em;
   color:var(--color-text-muted);
 }
 
@@ -1177,7 +1243,7 @@ tr:last-child td{border-block-end:none}
 .footer-links a:hover{color:var(--color-text-primary)}
 
 @media (hover:hover) and (pointer:fine){
-  .card--interactive:hover{background:#eef2f9}
+  .card--interactive:hover{background:var(--color-bg-hover-tint)}
   .btn-ink:hover,.btn-primary:hover{transform:translateY(-1px)}
 }
 
@@ -1186,6 +1252,8 @@ tr:last-child td{border-block-end:none}
   .plan-grid,.teaser-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sandbox-form{grid-template-columns:1fr 1fr}
   .sandbox-form .field-q{grid-column:1 / -1}
+  .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facet-grid .facet-card-skills{grid-column:1 / -1}
 }
 @media (max-width:768px){
   .nav{display:none}
@@ -1273,18 +1341,16 @@ tr:last-child td{border-block-end:none}
   .sandbox-form .field-format{grid-column:1 / -1}
   #sb-submit{grid-column:1 / -1;width:100%}
   .chips{
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    scrollbar-width:none;
-    padding-bottom:2px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
     margin-top:12px;
-    -webkit-overflow-scrolling:touch;
-    mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);
   }
-  .chips::-webkit-scrollbar{display:none}
   .chip{flex-shrink:0;min-height:36px}
   .chips .note{flex-shrink:0}
+  .benchmark-link{min-height:44px;padding-block:10px}
+  .facet-grid{grid-template-columns:1fr}
+  .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
   .job-card{display:block;padding:14px}
   .job-card-foot{margin-top:10px;display:flex;justify-content:flex-start}
@@ -1351,19 +1417,21 @@ tr:last-child td{border-block-end:none}
   }
 }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Migrate existing job search clients without rewriting your parser","description":"Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.","datePublished":"2026-12-22","url":"https://jobpulseapi.duckdns.org/blog/drop-in-legacy-api-migration","publisher":{"@type":"Organization","name":"JobPulse API","url":"https://jobpulseapi.duckdns.org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://jobpulseapi.duckdns.org/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://jobpulseapi.duckdns.org/blog"},{"@type":"ListItem","position":3,"name":"Migrate existing job search clients without rewriting your parser","item":"https://jobpulseapi.duckdns.org/blog/drop-in-legacy-api-migration"}]}]}</script><script>window.__JP_API_BASE__ = "https://jobpulseapi.duckdns.org";</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Migrate existing job search clients without rewriting your parser","description":"Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.","datePublished":"2026-12-22","dateModified":"2026-12-22","url":"https://orchivhq.github.io/jobpulse/blog/drop-in-legacy-api-migration/","author":{"@type":"Organization","name":"JobPulse API Team","url":"https://orchivhq.github.io/jobpulse/"},"publisher":{"@type":"Organization","name":"JobPulse API","url":"https://orchivhq.github.io/jobpulse/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://orchivhq.github.io/jobpulse/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://orchivhq.github.io/jobpulse/blog/"},{"@type":"ListItem","position":3,"name":"Migrate existing job search clients without rewriting your parser","item":"https://orchivhq.github.io/jobpulse/blog/drop-in-legacy-api-migration/"}]}]}</script><script>window.__JP_API_BASE__ = "https://jobpulseapi.duckdns.org";</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<div id="jp-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <header class="site-header-bar"><div class="wrap"><div class="site-header">
 <a class="brand" href="/jobpulse/"><svg class="brand-logo" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-hdr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-hdr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-hdr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-hdr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#93C5FD" fill-opacity="0.38"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a>
-<nav class="nav" aria-label="Primary"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/" aria-current="page">Guides</a><a href="/jobpulse/pricing/" class="nav-cta">Get API access</a></nav>
+<nav class="nav" aria-label="Primary"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/" aria-current="page">Guides</a><a href="/jobpulse/compare/">Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/pricing/" class="nav-cta">Get API access</a></nav>
 <div class="mobile-actions"><a class="btn btn-ink btn-sm" href="/jobpulse/pricing/">Get API access</a><button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu"><svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="icon icon-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 </div></div>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/" aria-current="page">Guides</a></div><div class="mobile-nav-divider"><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/" aria-current="page">Guides</a><a href="/jobpulse/compare/">Benchmark</a><a href="/jobpulse/status/">Status</a></div><div class="mobile-nav-divider"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/terms/">Terms</a><a href="/jobpulse/privacy/">Privacy</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
 <div id="main" tabindex="-1"><main>
 <div class="page-hero"><div class="wrap">
-<div class="article-meta"><a class="back-link" href="/jobpulse/blog/"><svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>All guides</a><span class="pill">Migration</span><span>2026-12-22</span><span>3 min read</span></div>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/jobpulse/">Home</a><span aria-hidden="true">&gt;</span><a href="/jobpulse/blog/">Guides</a><span aria-hidden="true">&gt;</span><span aria-current="page">Migrate existing job search clients without rewriting your parser</span></nav>
+<div class="article-meta"><span class="pill">Migration</span><span>2026-12-22</span><span>3 min read</span></div>
 <h1 class="article-title">Migrate existing job search clients without rewriting your parser</h1>
 <p class="lead">Swap one base URL and auth header to keep legacy v1 and v2 cursor response shapes intact, opt into 18 bonus fields when ready, and get real HTTP errors.</p>
 </div></div>
@@ -1378,11 +1446,32 @@ tr:last-child td{border-block-end:none}
 </div></main></div>
 <div class="wrap"><footer class="footer">
 <div class="footer-brand"><a class="brand" href="/jobpulse/"><svg class="brand-logo" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-ftr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-ftr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-ftr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-ftr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#93C5FD" fill-opacity="0.38"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a><span>Live employer job listings via REST, webhooks, and MCP with zero-charge on empty results and errors.</span></div>
-<span class="footer-links"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="https://jobpulseapi.duckdns.org/.well-known/security.txt">security.txt</a></span>
+<span class="footer-links"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="/jobpulse/terms/">Terms</a><a href="/jobpulse/privacy/">Privacy</a><a href="/jobpulse/opt-out/">Employer Opt-Out</a><a href="https://jobpulseapi.duckdns.org/.well-known/security.txt">security.txt</a></span>
 </footer></div>
 <script>
 (function(){
-  // Copy button handler
+  // Copy button handler with textarea fallback and ARIA live status announcement
+  var liveRegion = document.getElementById("jp-live-status");
+  function announce(msg){
+    if(!liveRegion) return;
+    liveRegion.textContent = "";
+    setTimeout(function(){ liveRegion.textContent = msg; }, 10);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = Boolean(document.execCommand("copy")); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
   document.addEventListener("click", function(ev){
     var btn = ev.target.closest("[data-copy-target]");
     if(!btn) return;
@@ -1391,55 +1480,60 @@ tr:last-child td{border-block-end:none}
     if(!el) return;
     var text = el.textContent || "";
     var label = btn.querySelector(".copy-label");
-    var done = function(){
-      var orig = label ? label.textContent : btn.textContent;
-      if(label) { label.textContent = "Copied"; } else { btn.textContent = "Copied"; }
+    var orig = label ? label.textContent : btn.textContent;
+    var show = function(textOut, statusMsg){
+      if(label) { label.textContent = textOut; } else { btn.textContent = textOut; }
+      announce(statusMsg);
       setTimeout(function(){
         if(label) { label.textContent = orig; } else { btn.textContent = orig; }
-      }, 1400);
+      }, 1600);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){});
+      navigator.clipboard.writeText(text)
+        .then(function(){ show("Copied", "Copied to clipboard"); })
+        .catch(function(){
+          if(fallbackCopy(text)) show("Copied", "Copied to clipboard");
+          else show("Copy failed", "Copy failed");
+        });
     } else {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); } catch(e) {}
-      document.body.removeChild(ta);
+      if(fallbackCopy(text)) show("Copied", "Copied to clipboard");
+      else show("Copy failed", "Copy failed");
     }
   });
 
-  // Mobile navigation drawer
+  // Mobile navigation drawer with focus entry & restoration
   var menuBtn = document.getElementById("menu-toggle");
   var mobileNav = document.getElementById("mobile-nav");
   if(menuBtn && mobileNav){
     var iconOpen = menuBtn.querySelector(".icon-menu");
     var iconClose = menuBtn.querySelector(".icon-close");
-    function setMenu(open){
+    function setMenu(open, moveFocus){
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       mobileNav.classList.toggle("is-open", open);
       if(iconOpen) iconOpen.classList.toggle("hidden", open);
       if(iconClose) iconClose.classList.toggle("hidden", !open);
+      if(open && moveFocus){
+        var firstLink = mobileNav.querySelector("a, button");
+        if(firstLink) firstLink.focus();
+      }
     }
     menuBtn.addEventListener("click", function(){
-      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+      var willOpen = menuBtn.getAttribute("aria-expanded") !== "true";
+      setMenu(willOpen, willOpen);
     });
     mobileNav.addEventListener("click", function(ev){
-      if(ev.target.closest("a")) setMenu(false);
+      if(ev.target.closest("a")) setMenu(false, false);
     });
     document.addEventListener("keydown", function(ev){
       if(ev.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true"){
-        setMenu(false);
+        setMenu(false, false);
         menuBtn.focus();
       }
     });
     document.addEventListener("click", function(ev){
       if(menuBtn.getAttribute("aria-expanded") === "true" && !ev.target.closest(".site-header-bar")){
-        setMenu(false);
+        setMenu(false, false);
       }
     });
   }

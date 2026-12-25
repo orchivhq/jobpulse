@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /get-access/
+Disallow: /benchmark/
+Disallow: /opt-out/
+Sitemap: https://orchivhq.github.io/jobpulse/sitemap.xml

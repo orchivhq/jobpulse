@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Connect Claude Code, Cursor, VS Code Copilot, and OpenAI Agents SDK to JobPulse over stateless Streamable HTTP MCP.">
+<link rel="canonical" href="https://orchivhq.github.io/jobpulse/mcp/">
+<meta property="og:title" content="MCP Server Setup | JobPulse API">
+<meta property="og:description" content="Connect Claude Code, Cursor, VS Code Copilot, and OpenAI Agents SDK to JobPulse over stateless Streamable HTTP MCP.">
+<meta property="og:url" content="https://orchivhq.github.io/jobpulse/mcp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JobPulse API">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MCP Server Setup | JobPulse API">
+<meta name="twitter:description" content="Connect Claude Code, Cursor, VS Code Copilot, and OpenAI Agents SDK to JobPulse over stateless Streamable HTTP MCP.">
 <link rel="icon" type="image/svg+xml" href="/jobpulse/portal/static/logo.svg">
-<title>MCP Server Setup — JobPulse API</title>
+<title>MCP Server Setup | JobPulse API</title>
 <style>
 @font-face{
   font-family:"Manrope";
@@ -65,9 +75,13 @@
   --color-bg-subtle:var(--slate-50);
   --color-bg-code:var(--slate-950);
   --color-bg-code-bar:#131b2e;
+  --color-bg-code-hover:#232c3d;
   --color-border-code:#24304a;
-  --color-text-code:#e2e8f0;
+  --color-border-code-strong:var(--slate-700);
+  --color-text-code:var(--slate-100);
+  --color-text-code-strong:var(--slate-200);
   --color-text-code-muted:#94a3b8;
+  --color-bg-hover-tint:#eef2f9;
 
   --color-text-primary:var(--slate-900);
   --color-text-secondary:var(--slate-700);
@@ -538,8 +552,9 @@ p{margin:0 0 12px;text-wrap:pretty}
 }
 .input::placeholder{color:var(--color-text-muted);opacity:1}
 .input:focus-visible,.select:focus-visible{
-  outline:none;
-  border-color:var(--color-accent-solid);
+  outline:2px solid var(--cobalt-700);
+  outline-offset:1px;
+  border-color:var(--cobalt-700);
   box-shadow:0 0 0 3px var(--cobalt-100);
 }
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
@@ -804,6 +819,37 @@ p{margin:0 0 12px;text-wrap:pretty}
 .bar-track{grid-column:1 / -1;height:6px;background:var(--color-bg-subtle);border-radius:var(--radius-pill);overflow:hidden}
 .bar-fill{height:100%;background:var(--color-accent-solid);border-radius:var(--radius-pill)}
 .bar-fill-ok{background:var(--color-status-ok)}
+.bar-fill-muted{background:var(--slate-500)}
+.breadcrumbs{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  font-size:.82rem;
+  color:var(--color-text-muted);
+  margin-bottom:10px;
+}
+.breadcrumbs a{color:var(--color-text-secondary);font-weight:600}
+.breadcrumbs [aria-hidden="true"]{color:var(--slate-500)}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.benchmark-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding-block:4px;
+  font-weight:620;
+  color:var(--color-accent-solid);
+}
 
 /* Mobile-safe endpoint/header/tool card list (replaces wide scrolling tables) */
 .ep-list{display:grid;gap:10px}
@@ -1043,8 +1089,8 @@ tr:last-child td{border-block-end:none}
   align-items:center;
   gap:5px;
   background:transparent;
-  border:1px solid #334155;
-  color:#cbd5e1;
+  border:1px solid var(--color-border-code-strong);
+  color:var(--color-text-code-strong);
   font-size:.78rem;
   font-family:inherit;
   font-weight:580;
@@ -1054,7 +1100,18 @@ tr:last-child td{border-block-end:none}
   cursor:pointer;
   touch-action:manipulation;
 }
-.copy-btn:hover{background:#232c3d;color:var(--slate-0)}
+.copy-btn:hover{background:var(--color-bg-code-hover);color:var(--slate-0)}
+.pre-wrap{position:relative}
+.pre-wrap::after{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  inset-inline-end:0;
+  width:24px;
+  pointer-events:none;
+  background:linear-gradient(to right,transparent,var(--color-bg-code));
+  opacity:.8;
+}
 .pre{
   margin:0;
   padding:14px 16px;
@@ -1064,7 +1121,7 @@ tr:last-child td{border-block-end:none}
   color:var(--color-text-code);
   white-space:pre;
   scrollbar-width:thin;
-  scrollbar-color:#334155 transparent;
+  scrollbar-color:var(--color-border-code-strong) transparent;
 }
 
 /* Callouts */
@@ -1105,11 +1162,20 @@ tr:last-child td{border-block-end:none}
   margin:8px 0 4px;
 }
 .plan-price span{font-size:.88rem;font-weight:560;color:var(--color-text-muted);letter-spacing:0}
+.plan-unit{
+  font-size:.82rem;
+  font-weight:650;
+  color:var(--color-accent-solid);
+  font-variant-numeric:tabular-nums;
+  margin:0 0 8px;
+}
+.plan-grid .card{height:100%}
+.plan-grid .card-footer{display:flex;flex-direction:column;justify-content:flex-end;margin-top:auto;padding-top:16px}
 .plan-subnote{
   margin:6px 0 0;
   text-align:center;
   font-size:.78rem;
-  min-height:1.25em;
+  min-height:2.4em;
   color:var(--color-text-muted);
 }
 
@@ -1177,7 +1243,7 @@ tr:last-child td{border-block-end:none}
 .footer-links a:hover{color:var(--color-text-primary)}
 
 @media (hover:hover) and (pointer:fine){
-  .card--interactive:hover{background:#eef2f9}
+  .card--interactive:hover{background:var(--color-bg-hover-tint)}
   .btn-ink:hover,.btn-primary:hover{transform:translateY(-1px)}
 }
 
@@ -1186,6 +1252,8 @@ tr:last-child td{border-block-end:none}
   .plan-grid,.teaser-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sandbox-form{grid-template-columns:1fr 1fr}
   .sandbox-form .field-q{grid-column:1 / -1}
+  .facet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facet-grid .facet-card-skills{grid-column:1 / -1}
 }
 @media (max-width:768px){
   .nav{display:none}
@@ -1273,18 +1341,16 @@ tr:last-child td{border-block-end:none}
   .sandbox-form .field-format{grid-column:1 / -1}
   #sb-submit{grid-column:1 / -1;width:100%}
   .chips{
-    flex-wrap:nowrap;
-    overflow-x:auto;
-    scrollbar-width:none;
-    padding-bottom:2px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
     margin-top:12px;
-    -webkit-overflow-scrolling:touch;
-    mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);
-    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 18px),transparent 100%);
   }
-  .chips::-webkit-scrollbar{display:none}
   .chip{flex-shrink:0;min-height:36px}
   .chips .note{flex-shrink:0}
+  .benchmark-link{min-height:44px;padding-block:10px}
+  .facet-grid{grid-template-columns:1fr}
+  .facet-grid .facet-card-skills{grid-column:auto}
   .sandbox-meta{align-items:flex-start}
   .job-card{display:block;padding:14px}
   .job-card-foot{margin-top:10px;display:flex;justify-content:flex-start}
@@ -1351,18 +1417,20 @@ tr:last-child td{border-block-end:none}
   }
 }
 </style>
-<script>window.__JP_API_BASE__ = "https://jobpulseapi.duckdns.org";</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://orchivhq.github.io/jobpulse/"},{"@type":"ListItem","position":2,"name":"MCP Setup","item":"https://orchivhq.github.io/jobpulse/mcp/"}]}</script><script>window.__JP_API_BASE__ = "https://jobpulseapi.duckdns.org";</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
+<div id="jp-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 <header class="site-header-bar"><div class="wrap"><div class="site-header">
 <a class="brand" href="/jobpulse/"><svg class="brand-logo" width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-hdr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-hdr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-hdr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-hdr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#93C5FD" fill-opacity="0.38"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a>
-<nav class="nav" aria-label="Primary"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/pricing/" class="nav-cta">Get API access</a></nav>
+<nav class="nav" aria-label="Primary"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/pricing/" class="nav-cta">Get API access</a></nav>
 <div class="mobile-actions"><a class="btn btn-ink btn-sm" href="/jobpulse/pricing/">Get API access</a><button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu"><svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="icon icon-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 </div></div>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a></div><div class="mobile-nav-divider"><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Benchmark</a><a href="/jobpulse/status/">Status</a></div><div class="mobile-nav-divider"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/terms/">Terms</a><a href="/jobpulse/privacy/">Privacy</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
 <div id="main" tabindex="-1"><main>
 <div class="page-hero"><div class="wrap">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/jobpulse/">Home</a><span aria-hidden="true">&gt;</span><span aria-current="page">MCP Setup</span></nav>
 <h1>Connect AI agents to live job data over MCP</h1>
 <p class="lead">Stateless Streamable HTTP server at <code>https://jobpulseapi.duckdns.org/v1/mcp</code>. Authenticate with your API key over HTTPS without OAuth setup.</p>
 <div class="hero-actions hero-actions-left">
@@ -1378,9 +1446,9 @@ tr:last-child td{border-block-end:none}
 <article class="step-card"><span class="step-num">2</span><h3>Paste into your client</h3><p>Choose your client tab below and copy the configuration block.</p></article>
 <article class="step-card"><span class="step-num">3</span><h3>Ask for live roles</h3><p>Agents can call <code>count_jobs</code> for free before fetching listings with <code>search_jobs</code>.</p></article>
 </div>
-<div class="tabs" data-tabs="mcp-cfg"><div class="tab-bar" role="tablist" aria-label="MCP client configuration"><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-0" aria-controls="mcp-cfg-panel-0" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-1" aria-controls="mcp-cfg-panel-1" aria-selected="false" tabindex="-1">Cursor</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-2" aria-controls="mcp-cfg-panel-2" aria-selected="false" tabindex="-1">VS Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-3" aria-controls="mcp-cfg-panel-3" aria-selected="false" tabindex="-1">Claude Desktop</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-4" aria-controls="mcp-cfg-panel-4" aria-selected="false" tabindex="-1">OpenAI Agents</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-5" aria-controls="mcp-cfg-panel-5" aria-selected="false" tabindex="-1">cURL</button></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-0" aria-labelledby="mcp-cfg-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code CLI</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-0">claude mcp add --scope user --transport http jobs-api \
+<div class="tabs" data-tabs="mcp-cfg"><div class="tab-bar" role="tablist" aria-label="MCP client configuration"><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-0" aria-controls="mcp-cfg-panel-0" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-1" aria-controls="mcp-cfg-panel-1" aria-selected="false" tabindex="-1">Cursor</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-2" aria-controls="mcp-cfg-panel-2" aria-selected="false" tabindex="-1">VS Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-3" aria-controls="mcp-cfg-panel-3" aria-selected="false" tabindex="-1">Claude Desktop</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-4" aria-controls="mcp-cfg-panel-4" aria-selected="false" tabindex="-1">OpenAI Agents</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-5" aria-controls="mcp-cfg-panel-5" aria-selected="false" tabindex="-1">cURL</button></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-0" aria-labelledby="mcp-cfg-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code CLI</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-0">claude mcp add --scope user --transport http jobs-api \
   https://jobpulseapi.duckdns.org/v1/mcp \
-  --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-1" aria-labelledby="mcp-cfg-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Cursor (.cursor/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-1">{
+  --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-1" aria-labelledby="mcp-cfg-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Cursor (.cursor/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-1">{
   &quot;mcpServers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;url&quot;: &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;,
@@ -1389,7 +1457,7 @@ tr:last-child td{border-block-end:none}
       }
     }
   }
-}</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-2" aria-labelledby="mcp-cfg-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">VS Code Copilot (.vscode/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-2">{
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-2" aria-labelledby="mcp-cfg-tab-2" hidden><div class="code-box"><div class="code-bar"><p class="code-label">VS Code Copilot (.vscode/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-2"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-2">{
   &quot;servers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;type&quot;: &quot;http&quot;,
@@ -1407,7 +1475,7 @@ tr:last-child td{border-block-end:none}
       &quot;password&quot;: true
     }
   ]
-}</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-3" aria-labelledby="mcp-cfg-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Desktop (mcp-remote)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-3">{
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-3" aria-labelledby="mcp-cfg-tab-3" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Claude Desktop (mcp-remote)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-3"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-3">{
   &quot;mcpServers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;command&quot;: &quot;npx&quot;,
@@ -1425,7 +1493,7 @@ tr:last-child td{border-block-end:none}
       }
     }
   }
-}</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-4" aria-labelledby="mcp-cfg-tab-4" hidden><div class="code-box"><div class="code-bar"><p class="code-label">OpenAI Agents SDK (Python)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-4"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-4">import os
+}</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-4" aria-labelledby="mcp-cfg-tab-4" hidden><div class="code-box"><div class="code-bar"><p class="code-label">OpenAI Agents SDK (Python)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-4"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-4">import os
 from agents import Agent, Runner
 from agents.mcp import MCPServerStreamableHttp
 
@@ -1442,12 +1510,12 @@ async with MCPServerStreamableHttp(
         mcp_servers=[jobs_mcp],
     )
     result = await Runner.run(agent, &quot;Find remote staff backend roles in Europe.&quot;)
-    print(result.final_output)</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot; \
+    print(result.final_output)</code></pre></div></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><div class="pre-wrap"><pre class="pre"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot; \
   -H &quot;Authorization: Bearer $JOBPULSE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Accept: application/json, text/event-stream&quot; \
   -H &quot;MCP-Protocol-Version: 2025-11-25&quot; \
-  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;count_jobs&quot;,&quot;arguments&quot;:{&quot;q&quot;:&quot;python&quot;,&quot;country&quot;:&quot;DE&quot;}}}&#x27;</code></pre></div></div></div></section>
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;count_jobs&quot;,&quot;arguments&quot;:{&quot;q&quot;:&quot;python&quot;,&quot;country&quot;:&quot;DE&quot;}}}&#x27;</code></pre></div></div></div></div></section>
 <section class="section section-divider" id="tools">
 <div class="section-head"><div><h2>Five read-only tools</h2><p class="muted">Three tools are always free so agents spend credits only when fetching roles.</p></div></div>
 <div class="ep-list"><article class="ep-item"><div class="ep-top"><code class="ep-path">count_jobs</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Return exact totals and facet counts. Call first to size queries without spending credits.</p><p class="ep-args"><strong>Args:</strong> <code>q, country, workplace_type, remote_region, salary_min_usd, skills, seniority</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">search_jobs</code><span class="pill ">Per job returned</span></div><p class="ep-desc">Search active roles with direct apply links; empty results bill 0 units.</p><p class="ep-args"><strong>Args:</strong> <code>Same filters as count_jobs plus limit (1 to 100)</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">get_job</code><span class="pill ">1 unit if found</span></div><p class="ep-desc">Fetch full role details, skills, and pay range. Missing IDs bill 0 units.</p><p class="ep-args"><strong>Args:</strong> <code>job_id</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">check_job_status</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Verify whether saved job listings remain open or have expired.</p><p class="ep-args"><strong>Args:</strong> <code>job_ids (up to 100)</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">company_hiring_signals</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Inspect open-role volume, hiring velocity, ghost-risk ratios, and median pay.</p><p class="ep-args"><strong>Args:</strong> <code>min_open_roles, tech_stack, country, min_velocity_pct, limit</code></p></article></div>
@@ -1458,11 +1526,32 @@ async with MCPServerStreamableHttp(
 </div></main></div>
 <div class="wrap"><footer class="footer">
 <div class="footer-brand"><a class="brand" href="/jobpulse/"><svg class="brand-logo" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-ftr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-ftr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-ftr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-ftr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#93C5FD" fill-opacity="0.38"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a><span>Live employer job listings via REST, webhooks, and MCP with zero-charge on empty results and errors.</span></div>
-<span class="footer-links"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="https://jobpulseapi.duckdns.org/.well-known/security.txt">security.txt</a></span>
+<span class="footer-links"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="/jobpulse/terms/">Terms</a><a href="/jobpulse/privacy/">Privacy</a><a href="/jobpulse/opt-out/">Employer Opt-Out</a><a href="https://jobpulseapi.duckdns.org/.well-known/security.txt">security.txt</a></span>
 </footer></div>
 <script>
 (function(){
-  // Copy button handler
+  // Copy button handler with textarea fallback and ARIA live status announcement
+  var liveRegion = document.getElementById("jp-live-status");
+  function announce(msg){
+    if(!liveRegion) return;
+    liveRegion.textContent = "";
+    setTimeout(function(){ liveRegion.textContent = msg; }, 10);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = Boolean(document.execCommand("copy")); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
   document.addEventListener("click", function(ev){
     var btn = ev.target.closest("[data-copy-target]");
     if(!btn) return;
@@ -1471,55 +1560,60 @@ async with MCPServerStreamableHttp(
     if(!el) return;
     var text = el.textContent || "";
     var label = btn.querySelector(".copy-label");
-    var done = function(){
-      var orig = label ? label.textContent : btn.textContent;
-      if(label) { label.textContent = "Copied"; } else { btn.textContent = "Copied"; }
+    var orig = label ? label.textContent : btn.textContent;
+    var show = function(textOut, statusMsg){
+      if(label) { label.textContent = textOut; } else { btn.textContent = textOut; }
+      announce(statusMsg);
       setTimeout(function(){
         if(label) { label.textContent = orig; } else { btn.textContent = orig; }
-      }, 1400);
+      }, 1600);
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){});
+      navigator.clipboard.writeText(text)
+        .then(function(){ show("Copied", "Copied to clipboard"); })
+        .catch(function(){
+          if(fallbackCopy(text)) show("Copied", "Copied to clipboard");
+          else show("Copy failed", "Copy failed");
+        });
     } else {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); } catch(e) {}
-      document.body.removeChild(ta);
+      if(fallbackCopy(text)) show("Copied", "Copied to clipboard");
+      else show("Copy failed", "Copy failed");
     }
   });
 
-  // Mobile navigation drawer
+  // Mobile navigation drawer with focus entry & restoration
   var menuBtn = document.getElementById("menu-toggle");
   var mobileNav = document.getElementById("mobile-nav");
   if(menuBtn && mobileNav){
     var iconOpen = menuBtn.querySelector(".icon-menu");
     var iconClose = menuBtn.querySelector(".icon-close");
-    function setMenu(open){
+    function setMenu(open, moveFocus){
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
       menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
       mobileNav.classList.toggle("is-open", open);
       if(iconOpen) iconOpen.classList.toggle("hidden", open);
       if(iconClose) iconClose.classList.toggle("hidden", !open);
+      if(open && moveFocus){
+        var firstLink = mobileNav.querySelector("a, button");
+        if(firstLink) firstLink.focus();
+      }
     }
     menuBtn.addEventListener("click", function(){
-      setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+      var willOpen = menuBtn.getAttribute("aria-expanded") !== "true";
+      setMenu(willOpen, willOpen);
     });
     mobileNav.addEventListener("click", function(ev){
-      if(ev.target.closest("a")) setMenu(false);
+      if(ev.target.closest("a")) setMenu(false, false);
     });
     document.addEventListener("keydown", function(ev){
       if(ev.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true"){
-        setMenu(false);
+        setMenu(false, false);
         menuBtn.focus();
       }
     });
     document.addEventListener("click", function(ev){
       if(menuBtn.getAttribute("aria-expanded") === "true" && !ev.target.closest(".site-header-bar")){
-        setMenu(false);
+        setMenu(false, false);
       }
     });
   }

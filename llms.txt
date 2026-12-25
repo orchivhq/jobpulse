@@ -1,0 +1,41 @@
+# JobPulse API
+
+> Live employer job listings API for apps and AI agents. Fast indexed REST search, signed webhooks, stateless Streamable HTTP MCP (2025-11-25), and zero-charge metering on empty results and errors.
+
+## Storefront & Docs
+- Home & Live Sandbox: https://orchivhq.github.io/jobpulse/
+- API Reference: https://orchivhq.github.io/jobpulse/endpoints/
+- MCP Setup Guide: https://orchivhq.github.io/jobpulse/mcp/
+- Pricing & Access: https://orchivhq.github.io/jobpulse/pricing/
+- Live Latency Benchmark: https://orchivhq.github.io/jobpulse/compare/
+- Platform Status: https://orchivhq.github.io/jobpulse/status/
+- Terms & Data License: https://orchivhq.github.io/jobpulse/terms/
+- Privacy Policy: https://orchivhq.github.io/jobpulse/privacy/
+- Security & Employer Opt-Out: https://orchivhq.github.io/jobpulse/security/policy/
+
+## API Origin & Specs
+- Base URL: https://jobpulseapi.duckdns.org
+- Swagger UI: https://jobpulseapi.duckdns.org/docs
+- OpenAPI JSON: https://jobpulseapi.duckdns.org/openapi.json
+- Status JSON: https://jobpulseapi.duckdns.org/v1/status
+- MCP Endpoint: POST https://jobpulseapi.duckdns.org/v1/mcp (protocol 2025-11-25)
+
+## Core Endpoints
+- `GET /v1/jobs/search` — Search active employer listings (1 credit per job returned; 0 on empty/errors)
+- `GET /v1/jobs/count` — Exact total + facet counts (Free, 0 credits)
+- `GET /v1/jobs/{job_id}` — Full job details (+1 credit if found; 0 on 404)
+- `POST /v1/jobs/status` — Batch lifecycle check up to 100 IDs (Free, 0 credits)
+- `GET /v1/companies/hiring` — Company hiring velocity and stacks (1 credit per company returned)
+- `POST /v1/webhooks` — Signed HMAC-SHA256 job.created/updated/expired subscriptions
+
+## Pricing (USD, Direct Non-Renewing 30-Day Credit Passes)
+- Free: $0/mo (250 jobs/mo, when self-serve signups are enabled)
+- Starter: $19 / 30 days (10,000 jobs; $1.90 / 1k jobs)
+- Pro: $59 / 30 days (50,000 jobs; $1.18 / 1k jobs)
+- Scale: $149 / 30 days (200,000 jobs; $0.745 / 1k jobs)
+- Credit pack: $15 one-time (5,000 credits, never expires; $3.00 / 1k jobs)
+- Marketplaces: RapidAPI, API.market (per-job parity), Apify Store (PPE), ApyHub (atoms per call)
+
+## Contact & Compliance
+- Support / Opt-Out: nightsofkartik@gmail.com
+- Takedown intake: POST https://jobpulseapi.duckdns.org/v1/opt-out (24-hour SLA)
