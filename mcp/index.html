@@ -1351,7 +1351,7 @@ tr:last-child td{border-block-end:none}
   }
 }
 </style>
-<script>window.__JP_API_BASE__ = "https://161-118-191-209.sslip.io";</script>
+<script>window.__JP_API_BASE__ = "https://jobpulseapi.duckdns.org";</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -1360,11 +1360,11 @@ tr:last-child td{border-block-end:none}
 <nav class="nav" aria-label="Primary"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/pricing/" class="nav-cta">Get API access</a></nav>
 <div class="mobile-actions"><a class="btn btn-ink btn-sm" href="/jobpulse/pricing/">Get API access</a><button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu"><svg class="icon icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg><svg class="icon icon-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
 </div></div>
-<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a></div><div class="mobile-nav-divider"><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="https://161-118-191-209.sslip.io/docs">Swagger Docs</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"><div class="mobile-nav-list"><a href="/jobpulse/endpoints/">API</a><a href="/jobpulse/mcp/" aria-current="page">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a></div><div class="mobile-nav-divider"><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a></div><a class="btn btn-ink btn-rect mobile-nav-cta" href="/jobpulse/pricing/">View pricing & access</a></nav></header>
 <div id="main" tabindex="-1"><main>
 <div class="page-hero"><div class="wrap">
 <h1>Connect AI agents to live job data over MCP</h1>
-<p class="lead">Stateless Streamable HTTP server at <code>https://161-118-191-209.sslip.io/v1/mcp</code>. Authenticate with your API key over HTTPS without OAuth setup.</p>
+<p class="lead">Stateless Streamable HTTP server at <code>https://jobpulseapi.duckdns.org/v1/mcp</code>. Authenticate with your API key over HTTPS without OAuth setup.</p>
 <div class="hero-actions hero-actions-left">
 <a class="btn btn-ink" href="/jobpulse/pricing/">View pricing &amp; access</a>
 <a class="btn btn-ghost" href="/jobpulse/endpoints/">REST endpoints</a>
@@ -1379,11 +1379,11 @@ tr:last-child td{border-block-end:none}
 <article class="step-card"><span class="step-num">3</span><h3>Ask for live roles</h3><p>Agents can call <code>count_jobs</code> for free before fetching listings with <code>search_jobs</code>.</p></article>
 </div>
 <div class="tabs" data-tabs="mcp-cfg"><div class="tab-bar" role="tablist" aria-label="MCP client configuration"><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-0" aria-controls="mcp-cfg-panel-0" aria-selected="true" tabindex="0">Claude Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-1" aria-controls="mcp-cfg-panel-1" aria-selected="false" tabindex="-1">Cursor</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-2" aria-controls="mcp-cfg-panel-2" aria-selected="false" tabindex="-1">VS Code</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-3" aria-controls="mcp-cfg-panel-3" aria-selected="false" tabindex="-1">Claude Desktop</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-4" aria-controls="mcp-cfg-panel-4" aria-selected="false" tabindex="-1">OpenAI Agents</button><button type="button" role="tab" class="tab-btn" id="mcp-cfg-tab-5" aria-controls="mcp-cfg-panel-5" aria-selected="false" tabindex="-1">cURL</button></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-0" aria-labelledby="mcp-cfg-tab-0"><div class="code-box"><div class="code-bar"><p class="code-label">Claude Code CLI</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-0"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-0">claude mcp add --scope user --transport http jobs-api \
-  https://161-118-191-209.sslip.io/v1/mcp \
+  https://jobpulseapi.duckdns.org/v1/mcp \
   --header &quot;Authorization: Bearer jp_live_replace_me&quot;</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-1" aria-labelledby="mcp-cfg-tab-1" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Cursor (.cursor/mcp.json)</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-1"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-1">{
   &quot;mcpServers&quot;: {
     &quot;jobs-api&quot;: {
-      &quot;url&quot;: &quot;https://161-118-191-209.sslip.io/v1/mcp&quot;,
+      &quot;url&quot;: &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer jp_live_replace_me&quot;
       }
@@ -1393,7 +1393,7 @@ tr:last-child td{border-block-end:none}
   &quot;servers&quot;: {
     &quot;jobs-api&quot;: {
       &quot;type&quot;: &quot;http&quot;,
-      &quot;url&quot;: &quot;https://161-118-191-209.sslip.io/v1/mcp&quot;,
+      &quot;url&quot;: &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;,
       &quot;headers&quot;: {
         &quot;Authorization&quot;: &quot;Bearer ${input:jobs-api-key}&quot;
       }
@@ -1414,7 +1414,7 @@ tr:last-child td{border-block-end:none}
       &quot;args&quot;: [
         &quot;-y&quot;,
         &quot;mcp-remote&quot;,
-        &quot;https://161-118-191-209.sslip.io/v1/mcp&quot;,
+        &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;,
         &quot;--header&quot;,
         &quot;Authorization:${AUTH_HEADER}&quot;,
         &quot;--transport&quot;,
@@ -1432,7 +1432,7 @@ from agents.mcp import MCPServerStreamableHttp
 async with MCPServerStreamableHttp(
     name=&quot;jobs-api&quot;,
     params={
-        &quot;url&quot;: os.environ.get(&quot;JOBPULSE_MCP_URL&quot;, &quot;https://161-118-191-209.sslip.io/v1/mcp&quot;),
+        &quot;url&quot;: os.environ.get(&quot;JOBPULSE_MCP_URL&quot;, &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot;),
         &quot;headers&quot;: {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;JOBPULSE_API_KEY&#x27;]}&quot;},
     },
 ) as jobs_mcp:
@@ -1442,7 +1442,7 @@ async with MCPServerStreamableHttp(
         mcp_servers=[jobs_mcp],
     )
     result = await Runner.run(agent, &quot;Find remote staff backend roles in Europe.&quot;)
-    print(result.final_output)</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://161-118-191-209.sslip.io/v1/mcp&quot; \
+    print(result.final_output)</code></pre></div></div><div role="tabpanel" class="tab-panel" id="mcp-cfg-panel-5" aria-labelledby="mcp-cfg-tab-5" hidden><div class="code-box"><div class="code-bar"><p class="code-label">Raw JSON-RPC smoke test</p><button type="button" class="copy-btn" data-copy-target="mcp-cfg-code-5"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2"/><path d="M5 15V7a2 2 0 0 1 2-2h8"/></svg><span class="copy-label">Copy</span></button></div><pre class="pre"><code id="mcp-cfg-code-5">curl -sS -X POST &quot;https://jobpulseapi.duckdns.org/v1/mcp&quot; \
   -H &quot;Authorization: Bearer $JOBPULSE_API_KEY&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Accept: application/json, text/event-stream&quot; \
@@ -1453,12 +1453,12 @@ async with MCPServerStreamableHttp(
 <div class="ep-list"><article class="ep-item"><div class="ep-top"><code class="ep-path">count_jobs</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Return exact totals and facet counts. Call first to size queries without spending credits.</p><p class="ep-args"><strong>Args:</strong> <code>q, country, workplace_type, remote_region, salary_min_usd, skills, seniority</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">search_jobs</code><span class="pill ">Per job returned</span></div><p class="ep-desc">Search active roles with direct apply links; empty results bill 0 units.</p><p class="ep-args"><strong>Args:</strong> <code>Same filters as count_jobs plus limit (1 to 100)</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">get_job</code><span class="pill ">1 unit if found</span></div><p class="ep-desc">Fetch full role details, skills, and pay range. Missing IDs bill 0 units.</p><p class="ep-args"><strong>Args:</strong> <code>job_id</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">check_job_status</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Verify whether saved job listings remain open or have expired.</p><p class="ep-args"><strong>Args:</strong> <code>job_ids (up to 100)</code></p></article><article class="ep-item"><div class="ep-top"><code class="ep-path">company_hiring_signals</code><span class="pill pill-ok">Free</span></div><p class="ep-desc">Inspect open-role volume, hiring velocity, ghost-risk ratios, and median pay.</p><p class="ep-args"><strong>Args:</strong> <code>min_open_roles, tech_stack, country, min_velocity_pct, limit</code></p></article></div>
 </section>
 <section class="section section-divider" id="protocol">
-<details class="disclosure"><summary><span>Transport and protocol details</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><div class="ep-list"><div class="ep-item"><div class="ep-top"><strong>Endpoint</strong><code class="ep-path">https://161-118-191-209.sslip.io/v1/mcp</code></div><p class="ep-desc">Accepts <code>POST</code> JSON-RPC 2.0 requests only. Every call is stateless with zero server-side sessions.</p></div><div class="ep-item"><div class="ep-top"><strong>Protocol versions</strong><span class="pill">2025-11-25</span></div><p class="ep-desc">Supports <code>2025-11-25</code>, <code>2025-03-26</code>, and <code>2026-07-28</code> header negotiation.</p></div><div class="ep-item"><div class="ep-top"><strong>Authentication</strong><span class="pill">API key</span></div><p class="ep-desc"><code>Authorization: Bearer jp_live_…</code> or <code>X-API-Key</code> (scopes: <code>mcp:tools</code>, <code>jobs:read</code>).</p></div></div></div></details>
+<details class="disclosure"><summary><span>Transport and protocol details</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="disclosure-body"><div class="ep-list"><div class="ep-item"><div class="ep-top"><strong>Endpoint</strong><code class="ep-path">https://jobpulseapi.duckdns.org/v1/mcp</code></div><p class="ep-desc">Accepts <code>POST</code> JSON-RPC 2.0 requests only. Every call is stateless with zero server-side sessions.</p></div><div class="ep-item"><div class="ep-top"><strong>Protocol versions</strong><span class="pill">2025-11-25</span></div><p class="ep-desc">Supports <code>2025-11-25</code>, <code>2025-03-26</code>, and <code>2026-07-28</code> header negotiation.</p></div><div class="ep-item"><div class="ep-top"><strong>Authentication</strong><span class="pill">API key</span></div><p class="ep-desc"><code>Authorization: Bearer jp_live_…</code> or <code>X-API-Key</code> (scopes: <code>mcp:tools</code>, <code>jobs:read</code>).</p></div></div></div></details>
 </section>
 </div></main></div>
 <div class="wrap"><footer class="footer">
 <div class="footer-brand"><a class="brand" href="/jobpulse/"><svg class="brand-logo" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="jp-bg-ftr" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#4338CA"/></linearGradient><linearGradient id="jp-sheen-ftr" x1="32" y1="2" x2="32" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#jp-bg-ftr)"/><rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="url(#jp-sheen-ftr)" stroke-width="1.5"/><path d="M12 35h9.5l4.2 8.5 7.3-25 6.1 19.5 3.3-3h6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="35" r="6.2" fill="#93C5FD" fill-opacity="0.38"/><circle cx="51" cy="35" r="3.4" fill="#FFFFFF"/></svg><span>JobPulse</span></a><span>Live employer job listings via REST, webhooks, and MCP with zero-charge on empty results and errors.</span></div>
-<span class="footer-links"><a href="https://161-118-191-209.sslip.io/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="https://161-118-191-209.sslip.io/.well-known/security.txt">security.txt</a></span>
+<span class="footer-links"><a href="https://jobpulseapi.duckdns.org/docs">Swagger Docs</a><a href="/jobpulse/endpoints/">API Reference</a><a href="/jobpulse/mcp/">MCP</a><a href="/jobpulse/pricing/">Pricing</a><a href="/jobpulse/blog/">Guides</a><a href="/jobpulse/compare/">Live Benchmark</a><a href="/jobpulse/status/">Status</a><a href="/jobpulse/security/policy/">Security Policy</a><a href="https://jobpulseapi.duckdns.org/.well-known/security.txt">security.txt</a></span>
 </footer></div>
 <script>
 (function(){
